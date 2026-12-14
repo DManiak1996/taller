@@ -1,0 +1,269 @@
+{
+  "id": "py-s01-d05",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 5,
+  "titulo": "Decidir: if y la sangría",
+  "objetivo": "Hoy aprendes a leer un if de Python: los dos puntos abren el bloque, la sangría dice qué líneas van dentro y elif encadena las alternativas.",
+  "conceptos": [
+    "py-condiciones",
+    "py-sangria"
+  ],
+  "leccion": [
+    {
+      "tipo": "texto",
+      "texto": "En TypeScript, el bloque de un `if` iba entre llaves. En Python no hay llaves: la línea del `if` acaba en **dos puntos** y lo de dentro se escribe **metido hacia la derecha**, normalmente cuatro espacios. Esa **sangría** no es un adorno: es la que manda."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "horas = 80\nif horas > 72:\n    print(\"Fuera de plazo\")\n    print(\"Avisar a la AEPD\")\nprint(\"Fin\")",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "El dato: han pasado 80 horas."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "La condición, sin paréntesis y acabada en dos puntos. Se cumple, así que entra en el bloque.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "80 > 72",
+            "cumple": true
+          }
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "horas": "80"
+          },
+          "salida": [
+            "Fuera de plazo"
+          ],
+          "nota": "Primera línea con sangría: está dentro del `if`."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "horas": "80"
+          },
+          "salida": [
+            "Fuera de plazo",
+            "Avisar a la AEPD"
+          ],
+          "nota": "Sigue con sangría: también es del `if`."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "horas": "80"
+          },
+          "salida": [
+            "Fuera de plazo",
+            "Avisar a la AEPD",
+            "Fin"
+          ],
+          "nota": "Esta línea vuelve al margen: ya está **fuera** del `if` y se ejecuta siempre, se cumpla o no la condición."
+        }
+      ]
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "dias = 20\nif dias > 30:\n    print(\"Vencido\")\nelif dias > 15:\n    print(\"Urgente\")\nelse:\n    print(\"En plazo\")",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "dias": "20"
+          },
+          "salida": [],
+          "nota": "Quedan 20 días."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "dias": "20"
+          },
+          "salida": [],
+          "nota": "Primera pregunta: no se cumple, así que se salta su bloque.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "20 > 30",
+            "cumple": false
+          }
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "dias": "20"
+          },
+          "salida": [],
+          "nota": "`elif` es «si no, y si…» (el `else if` de TypeScript). Solo se mira porque lo de arriba no se cumplió. Esta sí se cumple.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "20 > 15",
+            "cumple": true
+          }
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "dias": "20"
+          },
+          "salida": [
+            "Urgente"
+          ],
+          "nota": "Se ejecuta el bloque del `elif`. El `else` ya ni se mira: de toda la cadena solo se ejecuta **un** bloque."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "grave = True\nnotificada = False\nif grave and not notificada:\n    print(\"Notificar ya\")\nedad = 15\nif edad < 14 or edad >= 18:\n    print(\"Caso sencillo\")\nelse:\n    print(\"Pedir permiso\")",
+      "salida": [
+        "Notificar ya",
+        "Pedir permiso"
+      ],
+      "nota": "`and`, `or` y `not` se escriben con palabras (en TypeScript eran `&&`, `||` y `!`). Para comparar se usa `==`, con dos iguales, y `!=` significa «distinto»."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Para leer un `if` en Python, mira la sangría: lo que está metido debajo depende de él; lo que vuelve al margen, no. Si una IA descoloca una línea, el programa cambia aunque las palabras sean las mismas."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d05-r1",
+      "semana": 1,
+      "concepto": "py-sangria",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "horas = 24\nif horas > 72:\n    print(\"Tarde\")\n    print(\"Avisar\")\nprint(\"Revisado\")",
+      "opciones": [
+        {
+          "texto": "Revisado",
+          "correcta": true,
+          "siEliges": "Eso es: la condición no se cumple y se saltan las dos líneas con sangría. La última está fuera del if."
+        },
+        {
+          "texto": "Tarde\nAvisar\nRevisado",
+          "siEliges": "24 no es mayor que 72: la condición no se cumple y el bloque se salta."
+        },
+        {
+          "texto": "Avisar\nRevisado",
+          "siEliges": "Las líneas 3 y 4 tienen la misma sangría: las dos son del if, y se saltan juntas."
+        }
+      ],
+      "pistas": [
+        "Primero decide si la condición se cumple.",
+        "Si no se cumple, se salta todo lo que tiene sangría debajo del if.",
+        "La línea 5 no tiene sangría: se ejecuta siempre."
+      ],
+      "explicacion": "El bloque del `if` son todas las líneas seguidas con sangría. La primera que vuelve al margen ya no depende de la condición."
+    },
+    {
+      "id": "py-s01-d05-r2",
+      "semana": 1,
+      "concepto": "py-condiciones",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa el programa para que, de las tres salidas posibles, escriba solo una.",
+      "codigo": "dias = 40\nif dias > 30:\n    print(\"Vencido\")\n___ dias > 15:\n    print(\"Urgente\")\nelse:\n    print(\"En plazo\")",
+      "salidaEsperada": [
+        "Vencido"
+      ],
+      "opciones": [
+        {
+          "texto": "elif",
+          "correcta": true,
+          "siEliges": "Correcto: elif solo se mira si lo de arriba no se cumplió."
+        },
+        {
+          "texto": "if",
+          "siEliges": "Con otro `if` son dos preguntas independientes: 40 también es mayor que 15, y saldría además «Urgente»."
+        },
+        {
+          "texto": "else if",
+          "siEliges": "Así se escribía en TypeScript. En Python se junta en una sola palabra."
+        },
+        {
+          "texto": "else",
+          "siEliges": "`else` no lleva condición: es «en cualquier otro caso»."
+        }
+      ],
+      "pistas": [
+        "Hace falta una segunda pregunta que solo se haga si la primera falla.",
+        "En Python, «si no, y si…» se escribe con una sola palabra.",
+        "Es `else` e `if` fundidos en cuatro letras."
+      ],
+      "explicacion": "Una cadena `if` / `elif` / `else` ejecuta un solo bloque: el de la primera condición que se cumple. Dos `if` seguidos, en cambio, se comprueban los dos."
+    },
+    {
+      "ref": "py-s01-rev-5"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d05-x1",
+      "semana": 1,
+      "concepto": "py-condiciones",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "hay_dpo = False\nempleados = 300\nif hay_dpo or empleados > 250:\n    print(\"Revisar\")\nif not hay_dpo:\n    print(\"Sin DPO\")",
+      "opciones": [
+        {
+          "texto": "Revisar\nSin DPO",
+          "correcta": true,
+          "siEliges": "Eso es: con or basta que se cumpla una parte, y not le da la vuelta a False."
+        },
+        {
+          "texto": "Revisar",
+          "siEliges": "El segundo if también se cumple: `not False` es `True`."
+        },
+        {
+          "texto": "Sin DPO",
+          "siEliges": "Con `or` basta con que se cumpla **una** de las dos partes, y 300 es mayor que 250."
+        }
+      ],
+      "pistas": [
+        "Son dos if independientes: mira cada uno por separado.",
+        "`or` se cumple si se cumple alguna de las dos partes. `not` convierte False en True.",
+        "El primero se cumple por los empleados; el segundo, porque no hay DPO."
+      ],
+      "explicacion": "`and`, `or` y `not` se leen casi como una frase. Dos `if` seguidos, sin `elif`, se comprueban los dos."
+    },
+    {
+      "id": "py-s01-d05-x2",
+      "semana": 1,
+      "concepto": "py-sangria",
+      "tema": "rgpd",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa diga si hace falta el permiso de los padres. Fíjate en la sangría de cada una.",
+      "lineas": [
+        "edad = 16",
+        "if edad >= 18:",
+        "    print(\"Adulto\")",
+        "else:",
+        "    print(\"Menor\")"
+      ],
+      "salidaEsperada": [
+        "Menor"
+      ],
+      "pistas": [
+        "Las líneas con sangría van justo debajo de una que acaba en dos puntos.",
+        "Primero el dato, luego el if con su bloque y después el else con el suyo.",
+        "Empieza por edad = 16. Debajo del if va el print de «Adulto»."
+      ],
+      "explicacion": "Cada línea que acaba en dos puntos necesita debajo su bloque con sangría. Si cambias de sitio los dos `print`, el programa funciona igual de bien, pero dice lo contrario."
+    }
+  ]
+}

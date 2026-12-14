@@ -1,0 +1,245 @@
+{
+  "id": "py-s01-d04",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 4,
+  "titulo": "Diccionarios: datos con etiqueta",
+  "objetivo": "Hoy aprendes a leer un diccionario de Python y a entrar en una lista de diccionarios, que es la forma que tiene casi cualquier JSON.",
+  "conceptos": [
+    "py-diccionarios"
+  ],
+  "leccion": [
+    {
+      "tipo": "texto",
+      "texto": "Un **diccionario** guarda datos con etiqueta: cada **clave** lleva a su **valor**. Es el objeto de TypeScript, con una diferencia al escribirlo: en Python las claves van **entre comillas**."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "brecha = {\"horas\": 80}\nhoras = brecha[\"horas\"]\nbrecha[\"grave\"] = True\nprint(horas)\nprint(brecha)",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "brecha": "{\"horas\": 80}"
+          },
+          "salida": [],
+          "nota": "Un diccionario con una clave, `\"horas\"`, que lleva a su valor: 80."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "brecha": "{\"horas\": 80}",
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "Para leer un valor: corchetes y la clave entre comillas. Con punto, como en TypeScript, no funciona."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "brecha": "{\"horas\": 80, \"grave\": True}",
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "Asignar a una clave que no existía la crea. Si ya existiera, cambiaría su valor."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "brecha": "{\"horas\": 80, \"grave\": True}",
+            "horas": "80"
+          },
+          "salida": [
+            "80"
+          ],
+          "nota": "El valor que se sacó en la línea 2."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "brecha": "{\"horas\": 80, \"grave\": True}",
+            "horas": "80"
+          },
+          "salida": [
+            "80",
+            "{'horas': 80, 'grave': True}"
+          ],
+          "nota": "Al imprimir el diccionario entero salen sus dos claves, con comillas simples."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "ficha = {\"nombre\": \"Ana\"}\nprint(ficha.get(\"tel\"))\nprint(ficha.get(\"tel\", \"nada\"))\nprint(ficha[\"tel\"])",
+      "salida": [
+        "None",
+        "nada"
+      ],
+      "lanzaError": true,
+      "nota": "Si la clave no existe, los corchetes paran el programa con un **KeyError**. `.get(...)` es la forma prudente: devuelve `None`, o el valor de reserva que le des como segundo dato."
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "brechas = [\n    {\"id\": 1, \"horas\": 80},\n    {\"id\": 2, \"horas\": 24},\n]\nprint(brechas[1][\"horas\"])\nprint(len(brechas))",
+      "salida": [
+        "24",
+        "2"
+      ],
+      "nota": "Una lista de diccionarios es una **tabla**: cada diccionario es una fila. Se lee de izquierda a derecha: `brechas[1]` es la segunda fila y `[\"horas\"]`, su casilla."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Así es casi cualquier **JSON** que devuelve una API: diccionarios y listas, unos dentro de otros. Para leerlo, avanza corchete a corchete: un número si lo de antes es una lista, un texto entre comillas si es un diccionario."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d04-r1",
+      "semana": 1,
+      "concepto": "py-diccionarios",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "uso = {\n    \"fin\": \"nóminas\",\n    \"meses\": 48,\n}\nuso[\"meses\"] = 60\nprint(uso[\"fin\"], uso[\"meses\"])",
+      "opciones": [
+        {
+          "texto": "nóminas 60",
+          "correcta": true,
+          "siEliges": "Eso es: la línea 5 cambia el valor de \"meses\" antes del print."
+        },
+        {
+          "texto": "nóminas 48",
+          "siEliges": "La línea 5 cambia el valor guardado en \"meses\": ya no es 48."
+        },
+        {
+          "texto": "fin meses",
+          "siEliges": "Entre corchetes van las claves, pero lo que se escribe es el **valor** al que llevan."
+        },
+        {
+          "texto": "fin 60",
+          "siEliges": "`uso[\"fin\"]` no es la palabra «fin»: es el valor guardado bajo esa clave."
+        }
+      ],
+      "pistas": [
+        "Mira qué hace la línea 5 antes de leer el print.",
+        "`diccionario[\"clave\"]` da el valor de esa clave, y asignarle otro lo cambia.",
+        "\"fin\" lleva a «nóminas», y \"meses\" ya no vale 48."
+      ],
+      "explicacion": "Un diccionario se puede escribir en varias líneas para que se lea mejor: es el mismo diccionario. Las claves son las etiquetas; lo que se imprime son sus valores."
+    },
+    {
+      "id": "py-s01-d04-r2",
+      "semana": 1,
+      "concepto": "py-diccionarios",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa el print para que escriba las horas del segundo caso.",
+      "codigo": "casos = [\n    {\"horas\": 80},\n    {\"horas\": 24},\n]\nprint(___)",
+      "salidaEsperada": [
+        "24"
+      ],
+      "opciones": [
+        {
+          "texto": "casos[1][\"horas\"]",
+          "correcta": true,
+          "siEliges": "Correcto: primero la fila (posición 1) y después la clave."
+        },
+        {
+          "texto": "casos[\"horas\"][1]",
+          "siEliges": "`casos` es una lista: lo primero que admite es un número de posición, no una clave."
+        },
+        {
+          "texto": "casos[0][\"horas\"]",
+          "siEliges": "La posición 0 es el **primer** caso: saldría 80."
+        },
+        {
+          "texto": "casos[1].horas",
+          "siEliges": "Así se haría en TypeScript. En Python, la clave de un diccionario va entre corchetes y comillas."
+        }
+      ],
+      "pistas": [
+        "Por fuera hay una lista; dentro de ella, diccionarios.",
+        "Se avanza de fuera adentro: primero la posición en la lista y después la clave del diccionario.",
+        "El segundo caso está en la posición 1."
+      ],
+      "explicacion": "Se lee de izquierda a derecha, de fuera adentro: `casos[1]` es un diccionario y `[\"horas\"]` saca su valor."
+    },
+    {
+      "ref": "py-s01-rev-4"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d04-x1",
+      "semana": 1,
+      "concepto": "py-diccionarios",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué pasa al ejecutar este programa?",
+      "codigo": "ficha = {\"nombre\": \"Ana\"}\nprint(ficha[\"nombre\"])\nprint(ficha[\"dni\"])",
+      "lanzaError": true,
+      "opciones": [
+        {
+          "texto": "Ana\n❌ Error: no existe la clave \"dni\"",
+          "correcta": true,
+          "siEliges": "Eso es: la línea 2 sale bien y la 3 para el programa con un KeyError."
+        },
+        {
+          "texto": "Ana\nNone",
+          "siEliges": "`None` lo devolvería `ficha.get(\"dni\")`. Con corchetes, una clave que no existe es un error."
+        },
+        {
+          "texto": "❌ Error: no existe la clave \"dni\"",
+          "siEliges": "El error llega en la línea 3: antes, la línea 2 ya ha escrito «Ana»."
+        },
+        {
+          "texto": "Ana\ndni",
+          "siEliges": "Los corchetes buscan el valor guardado bajo \"dni\", y esa clave no existe."
+        }
+      ],
+      "pistas": [
+        "Mira qué claves tiene el diccionario.",
+        "Con corchetes, pedir una clave que no existe para el programa con un KeyError.",
+        "La línea 2 funciona. La 3 pide una clave que no está."
+      ],
+      "explicacion": "Sale `KeyError: 'dni'`, que en castellano es «no existe la clave dni». Python se para en la línea que falla, pero lo impreso antes se queda."
+    },
+    {
+      "id": "py-s01-d04-x2",
+      "semana": 1,
+      "concepto": "py-diccionarios",
+      "tema": "neutro",
+      "tipo": "hueco",
+      "enunciado": "Completa la línea para añadir la edad a la ficha.",
+      "codigo": "ficha = {\"nombre\": \"Ana\"}\n___\nprint(ficha)",
+      "salidaEsperada": [
+        "{'nombre': 'Ana', 'edad': 34}"
+      ],
+      "opciones": [
+        {
+          "texto": "ficha[\"edad\"] = 34",
+          "correcta": true,
+          "siEliges": "Correcto: asignar a una clave nueva la crea."
+        },
+        {
+          "texto": "ficha.append(\"edad\", 34)",
+          "siEliges": "`append` es de las listas. Un diccionario no lo tiene."
+        },
+        {
+          "texto": "ficha[edad] = 34",
+          "siEliges": "Sin comillas, Python busca una variable llamada edad, y no existe."
+        },
+        {
+          "texto": "ficha.edad = 34",
+          "siEliges": "Así se haría en TypeScript. En Python, las claves van entre corchetes y comillas."
+        }
+      ],
+      "pistas": [
+        "Hay que crear una clave nueva con su valor.",
+        "Se asigna igual que se lee: corchetes y la clave entre comillas.",
+        "ficha, corchetes con \"edad\" dentro, un = y el 34."
+      ],
+      "explicacion": "En un diccionario, leer y escribir usan la misma forma: `ficha[\"clave\"]`. Si la clave no existía, la asignación la crea."
+    }
+  ]
+}

@@ -164,6 +164,8 @@ button.linea:hover { background: var(--pri-t); }
 .paneles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .panel { background: var(--sup); border: 1px solid var(--borde); border-radius: var(--r-tarjeta); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .panel.foco { border-color: var(--con); }
+.panel.ancho { grid-column: 1 / -1; }
+.panel.ancho .valor { font-size: 20px; }
 .valor { font-family: var(--f-codigo); font-size: 26px; font-weight: 600; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 .chip {
   font-family: var(--f-codigo); font-size: 14px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px;
@@ -289,6 +291,14 @@ button.linea:hover { background: var(--pri-t); }
 .atajo svg { color: var(--pri); }
 .atajos.discretos .atajo, .atajo.discreto { border: none; background: none; color: var(--suave); font-size: 15px; min-height: 44px; }
 .atajos.discretos .atajo svg, .atajo.discreto svg { color: var(--suave); }
+
+/* Selector de itinerario (TypeScript | Python): el elegido lleva el tinte de «opción elegida» */
+.selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-chip); background: var(--sup); border: 1px solid var(--borde); }
+.selector button {
+  min-height: 44px; border: none; border-radius: var(--r-chip); background: none; color: var(--suave);
+  font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.selector button[aria-pressed="true"] { background: var(--pri-t); color: var(--pri); cursor: default; }
 
 /* Biblioteca: guías en Markdown */
 .seccion-guias { display: flex; flex-direction: column; gap: 12px; }

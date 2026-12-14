@@ -1,9 +1,11 @@
 // El visualizador paso a paso: qué línea se ejecuta, cómo cambian las variables y qué se imprime.
 // Usa la traza REAL del sandbox. Si el profesor escribió los pasos con notas, se usan sus notas;
 // si no (por ejemplo, desde un reto), las notas se escriben solas.
+// En Python, los pasos del profesor se enseñan tal cual, sin ejecutar nada: así la lección no tiene que
+// esperar a que cargue el intérprete. La prueba de contenido garantiza que coinciden con la ejecución real.
 
 import { useEffect, useState } from 'react'
-import type { Paso } from '../contenido/cargar'
+import type { Lenguaje, Paso } from '../contenido/cargar'
 import { ejecutar } from '../sandbox/ejecutar'
 import type { PasoTraza, Resultado } from '../sandbox/tipos'
 import { Codigo, Consola, Icono, Texto } from './basicos'
@@ -16,6 +18,13 @@ interface PasoVisto extends PasoTraza {
 function notaAutomatica(p: PasoTraza, anterior: PasoTraza | undefined, codigo: string): string {
   const texto = codigo.split('\n')[p.linea - 1]?.trim() ?? ''
   if (p.parte === 'inicio') return 'Empieza el bucle: se prepara el contador.'
+  const definida = /^(?:async\s+)?def\s+(\w+)/.exec(texto)
+  if (definida) return `Se guarda la función ${definida[1]}: todavía no se ejecuta.`
+  if (p.parte === 'fin') return 'No quedan elementos: el bucle termina.'
+  if (p.parte === 'vuelta') {
+    const [nombre, valor] = Object.entries(p.variables).find(([k, v]) => anterior?.variables[k] !== v) ?? []
+    return nombre ? `Nueva vuelta: ${nombre} vale ${valor}.` : 'Empieza otra vuelta del bucle.'
+  }
   if (p.condicion) return `¿${p.condicion.texto}? ${p.condicion.cumple ? 'Sí.' : 'No.'}`
   if (p.parte === 'paso') return 'Fin de la vuelta: el contador avanza.'
   const impreso = p.salida.slice(anterior?.salida.length ?? 0)
@@ -45,19 +54,50 @@ function combinar(real: Resultado, codigo: string, delProfesor?: Paso[]): PasoVi
   return pasos
 }
 
-export function Visualizador({ codigo, pasos: delProfesor, alTerminar, textoFin = 'Entendido, sigo' }: { codigo: string; pasos?: Paso[]; alTerminar: () => void; textoFin?: string }) {
-  const [pasos, setPasos] = useState<PasoVisto[] | null>(null)
+export function Visualizador({
+  codigo,
+  pasos: delProfesor,
+  lenguaje,
+  alTerminar,
+  textoFin = 'Entendido, sigo',
+}: {
+  codigo: string
+  pasos?: Paso[]
+  lenguaje?: Lenguaje
+  alTerminar: () => void
+  textoFin?: string
+}) {
+  const python = lenguaje === 'python'
+  const directos = python && delProfesor ? delProfesor : null
+  const [trazados, setPasos] = useState<PasoVisto[] | null>(null)
+  const [sinPython, setSinPython] = useState(false)
   const [n, setN] = useState(0)
 
   useEffect(() => {
+    if (directos) return
     let vivo = true
-    ejecutar(codigo, { maxPasos: 200 }).then((r) => vivo && setPasos(combinar(r, codigo, delProfesor)))
+    ejecutar(codigo, { maxPasos: 200, lenguaje }).then((r) => {
+      if (!vivo) return
+      setSinPython(r.error?.nombre === 'SinPython')
+      setPasos(combinar(r, codigo, delProfesor))
+    })
     return () => {
       vivo = false
     }
-  }, [codigo, delProfesor])
+  }, [codigo, delProfesor, lenguaje, directos])
 
-  if (!pasos) return <p className="peq">Preparando el paso a paso…</p>
+  const pasos: PasoVisto[] | null = directos ?? trazados
+  if (!pasos) return <p className="peq" role="status">{python ? 'Preparando Python para el paso a paso…' : 'Preparando el paso a paso…'}</p>
+  if (sinPython) {
+    return (
+      <>
+        <p className="txt">El paso a paso necesita Python, y esta vez no ha llegado a cargarse (la primera vez necesita conexión).</p>
+        <button type="button" className="btn btn-pri" onClick={alTerminar}>
+          {textoFin}
+        </button>
+      </>
+    )
+  }
   if (pasos.length === 0) return null
 
   const p = pasos[Math.min(n, pasos.length - 1)]
@@ -65,8 +105,9 @@ export function Visualizador({ codigo, pasos: delProfesor, alTerminar, textoFin 
   const condiciones = pasos.slice(0, n + 1).filter((x) => x.condicion)
   const ultimaCond = condiciones[condiciones.length - 1]
   const primerBucle = pasos.find((x) => lineasBucle.has(x.linea))?.linea
-  const vueltas = pasos.slice(0, n + 1).filter((x) => x.linea === primerBucle && x.condicion?.cumple).length
-  const terminado = pasos.slice(0, n + 1).some((x) => x.linea === primerBucle && x.condicion && !x.condicion.cumple)
+  // Una vuelta empieza cuando la condición del bucle se cumple o, en el for de Python, cuando coge otro elemento.
+  const vueltas = pasos.slice(0, n + 1).filter((x) => x.linea === primerBucle && (x.condicion?.cumple || x.parte === 'vuelta')).length
+  const terminado = pasos.slice(0, n + 1).some((x) => x.linea === primerBucle && ((x.condicion && !x.condicion.cumple) || x.parte === 'fin'))
   const rotulo = primerBucle === undefined ? '' : terminado ? 'Fin del bucle' : vueltas === 0 ? 'Antes de empezar' : `Vuelta ${vueltas}`
 
   const historial = (nombre: string) => {
@@ -96,8 +137,10 @@ export function Visualizador({ codigo, pasos: delProfesor, alTerminar, textoFin 
         <div className="paneles">
           {variables.map(([nombre, valor]) => {
             const h = historial(nombre)
+            // Una lista o un diccionario no caben en media pantalla: su panel ocupa las dos columnas.
+            const ancho = nombre.length + valor.length > 14
             return (
-              <section key={nombre} className="panel" aria-label={`Variable ${nombre}`}>
+              <section key={nombre} className={`panel${ancho ? ' ancho' : ''}`} aria-label={`Variable ${nombre}`}>
                 <p className="kicker">Variable</p>
                 <p className="valor">
                   {nombre} = {valor}

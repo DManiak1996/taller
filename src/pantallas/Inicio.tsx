@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
-import type { DiaListo } from '../contenido/cargar'
+import { nombreItinerario, type DiaListo } from '../contenido/cargar'
 import { useProgreso } from '../progreso/almacen'
-import { hechoHoy, hoy, puedeSeguir, racha, repasoDeHoy } from '../progreso/modelo'
+import { eleccion, useItinerario } from '../progreso/itinerario'
+import { hechoHoy, hoy, itinerarioDeId, puedeSeguir, racha, repasoDeHoy } from '../progreso/modelo'
 import { Codigo, Icono, Texto } from '../ui/basicos'
+import { SelectorItinerario } from '../ui/SelectorItinerario'
 import { SemanaRacha } from './Cierre'
 import { diasConNota, notaPendiente } from './notaPendiente'
+import { diaDeHoy } from './Sesion'
 
 const NOMBRE_DIA = new Intl.DateTimeFormat('es-ES', { weekday: 'long', timeZone: 'Europe/Madrid' })
 
@@ -28,8 +31,10 @@ function codigoDe(dia: DiaListo): string | undefined {
   return codigo?.split('\n').slice(0, 3).join('\n')
 }
 
-export function Inicio({ dia, empezar, irA }: { dia: DiaListo | null; empezar: (siguienteDia?: boolean) => void; irA: (v: 'mapa' | 'cuenta' | 'misiones' | 'libre' | 'biblioteca' | 'nota') => void }) {
+export function Inicio({ empezar, irA }: { empezar: (siguienteDia?: boolean) => void; irA: (v: 'mapa' | 'cuenta' | 'misiones' | 'libre' | 'biblioteca' | 'nota') => void }) {
   const p = useProgreso()
+  const itinerario = useItinerario()
+  const dia = diaDeHoy(p, itinerario) // el día que toca en el itinerario elegido
   const fechaHoy = hoy()
   const hecho = hechoHoy(p, fechaHoy)
   const dias = racha(p, fechaHoy)
@@ -38,6 +43,9 @@ export function Inicio({ dia, empezar, irA }: { dia: DiaListo | null; empezar: (
   const repasoPendiente = Boolean(repasoDeHoy(p, fechaHoy)) // con el reto hecho, solo se ofrece repasar si toca
   const enLinea = useConexion()
   const seguir = hecho && dia !== null && puedeSeguir(p, fechaHoy)
+  // Si el día que hizo hoy era del otro itinerario, «seguir» no es el día siguiente: es empezar este.
+  const ultimoDeHoy = p.sesiones.filter((s) => s.fecha === fechaHoy && s.dia).pop()?.dia
+  const otroItinerario = Boolean(ultimoDeHoy) && itinerarioDeId(ultimoDeHoy!) !== itinerario
   const codigo = dia && codigoDe(dia)
   const dia1 = NOMBRE_DIA.format(new Date())
   const pendientes = notaPendiente(p)
@@ -73,6 +81,7 @@ export function Inicio({ dia, empezar, irA }: { dia: DiaListo | null; empezar: (
       )}
 
       <main className="cuerpo" style={{ justifyContent: 'center', gap: 28 }}>
+        <SelectorItinerario valor={itinerario} alCambiar={eleccion.elegir} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {hecho ? (
             <>
@@ -80,6 +89,11 @@ export function Inicio({ dia, empezar, irA }: { dia: DiaListo | null; empezar: (
                 <Icono nombre="bien" tam={34} grosor={3} />
               </span>
               <h1 className="h1 grande">Reto de hoy, hecho</h1>
+              {dia && (
+                <p className="txt" style={{ color: 'var(--suave)' }}>
+                  Lo siguiente en {nombreItinerario(itinerario)}: {dia.titulo} (semana {dia.semana}, día {dia.dia}).
+                </p>
+              )}
             </>
           ) : dia ? (
             <>
@@ -154,7 +168,7 @@ export function Inicio({ dia, empezar, irA }: { dia: DiaListo | null; empezar: (
         )}
         {seguir && (
           <button type="button" className="btn btn-sec" onClick={() => empezar(true)}>
-            Seguir con el día siguiente
+            {otroItinerario ? `Hacer el día de ${nombreItinerario(itinerario)}` : 'Seguir con el día siguiente'}
           </button>
         )}
         {hecho && repasoPendiente && (

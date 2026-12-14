@@ -1,0 +1,263 @@
+{
+  "id": "py-s01-d02",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 2,
+  "titulo": "Textos, números y f-strings",
+  "objetivo": "Hoy aprendes a reconocer los tipos de dato de Python y a leer un f-string, la forma habitual de montar un mensaje con variables.",
+  "conceptos": [
+    "py-tipos",
+    "py-fstrings"
+  ],
+  "leccion": [
+    {
+      "tipo": "codigo",
+      "codigo": "nombre = \"Ana\"\nedad = 34\nprecio = 9.5\nactiva = True\ntelefono = None\nprint(nombre, edad, precio)\nprint(activa, telefono)",
+      "salida": [
+        "Ana 34 9.5",
+        "True None"
+      ],
+      "nota": "Los tipos de siempre: texto, número (con o sin decimales) y verdadero o falso. Dos detalles de Python: `True` y `False` se escriben con **mayúscula**, y el valor vacío se llama `None` (el `null` de TypeScript)."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "nombre = \"Ana\"\ndias = 30\nnota = f\"{nombre}: {dias} días\"\nprint(nota)",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "nombre": "\"Ana\""
+          },
+          "salida": [],
+          "nota": "Un texto, entre comillas."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "nombre": "\"Ana\"",
+            "dias": "30"
+          },
+          "salida": [],
+          "nota": "Un número, sin comillas."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "nombre": "\"Ana\"",
+            "dias": "30",
+            "nota": "\"Ana: 30 días\""
+          },
+          "salida": [],
+          "nota": "La `f` delante de las comillas lo convierte en un **f-string**: lo que va entre llaves no es texto, es una variable. Python pone su valor en ese sitio."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "nombre": "\"Ana\"",
+            "dias": "30",
+            "nota": "\"Ana: 30 días\""
+          },
+          "salida": [
+            "Ana: 30 días"
+          ],
+          "nota": "El mensaje ya montado. Es la plantilla de texto de TypeScript, con una `f` en vez de comillas invertidas y sin el `$`."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "plazo = 72\nprint(\"Plazo: \" + plazo)",
+      "salida": [],
+      "lanzaError": true,
+      "nota": "Python no pega un texto con un número usando `+`: se para con un **TypeError**. JavaScript los unía sin avisar; Python prefiere fallar a adivinar. Por eso verás f-strings por todas partes."
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "plazo = 72\nprint(\"Plazo: \" + str(plazo))\nprint(int(\"30\") + 1)\nprint(plazo / 24)",
+      "salida": [
+        "Plazo: 72",
+        "31",
+        "3.0"
+      ],
+      "nota": "`str(...)` convierte en texto e `int(...)` en número entero: cuando los veas, te están diciendo de qué tipo es el dato. Y un detalle: la división `/` da siempre un número con decimales, por eso sale `3.0`."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Para leer un f-string, busca la `f` y después cada pareja de llaves: dentro puede haber una variable o una cuenta, como en `f\"{horas / 24} días\"`. Si falta la `f`, las llaves se escriben tal cual: es un fallo típico de la IA."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d02-r1",
+      "semana": 1,
+      "concepto": "py-fstrings",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "horas = 72\ndias = horas / 24\nprint(f\"Son {dias} días\")",
+      "opciones": [
+        {
+          "texto": "Son 3.0 días",
+          "correcta": true,
+          "siEliges": "Eso es: la llave se cambia por el valor de dias, y la división con / da 3.0, con decimal."
+        },
+        {
+          "texto": "Son 3 días",
+          "siEliges": "Casi: la división con `/` siempre da un número con decimales. 72 / 24 es 3.0."
+        },
+        {
+          "texto": "Son {dias} días",
+          "siEliges": "Así saldría sin la `f`. Con ella, la llave se cambia por el valor de la variable."
+        },
+        {
+          "texto": "Son dias días",
+          "siEliges": "Las llaves no se quitan sin más: se cambian por el **valor** de la variable."
+        }
+      ],
+      "pistas": [
+        "Mira qué hay delante de las comillas del print.",
+        "En un f-string, cada `{variable}` se cambia por su valor. Y `/` da siempre decimales.",
+        "dias vale 3.0, no 3."
+      ],
+      "explicacion": "Un f-string rellena cada llave con el valor de ese momento. El `3.0` delata que hubo una división: en Python, `/` nunca devuelve un entero."
+    },
+    {
+      "id": "py-s01-d02-r2",
+      "semana": 1,
+      "concepto": "py-fstrings",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa el print para que escriba quién es el responsable.",
+      "codigo": "responsable = \"Clínica Sol\"\nprint(___)",
+      "salidaEsperada": [
+        "Responsable: Clínica Sol"
+      ],
+      "opciones": [
+        {
+          "texto": "f\"Responsable: {responsable}\"",
+          "correcta": true,
+          "siEliges": "Correcto: la f delante y la variable entre llaves."
+        },
+        {
+          "texto": "\"Responsable: {responsable}\"",
+          "siEliges": "Sin la `f` no es un f-string: las llaves se escriben tal cual."
+        },
+        {
+          "texto": "f\"Responsable: responsable\"",
+          "siEliges": "Sin llaves, la palabra es texto normal: escribe «responsable», no su valor."
+        },
+        {
+          "texto": "\"Responsable: \" responsable",
+          "siEliges": "Un texto y una variable no se pueden poner uno al lado del otro sin nada en medio: Python no entiende la línea."
+        }
+      ],
+      "pistas": [
+        "Hace falta mezclar un texto fijo con el valor de una variable.",
+        "Un f-string lleva una `f` delante de las comillas y la variable entre llaves.",
+        "Empieza por la f y pon {responsable} donde va el nombre."
+      ],
+      "explicacion": "Las dos piezas hacen falta: la `f` avisa a Python y las llaves marcan qué parte es una variable."
+    },
+    {
+      "ref": "py-s01-rev-2"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d02-x1",
+      "semana": 1,
+      "concepto": "py-tipos",
+      "tema": "neutro",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "activa = True\ntelefono = None\nprint(activa, telefono)\nprint(\"activa\")",
+      "opciones": [
+        {
+          "texto": "True None\nactiva",
+          "correcta": true,
+          "siEliges": "Eso es: sin comillas salen los valores; con comillas, la palabra."
+        },
+        {
+          "texto": "true null\nactiva",
+          "siEliges": "Así se escribirían en TypeScript. En Python son `True` y `None`, con mayúscula."
+        },
+        {
+          "texto": "True None\nTrue",
+          "siEliges": "La línea 4 lleva comillas: escribe la palabra «activa», no el valor de la variable."
+        },
+        {
+          "texto": "activa telefono\nactiva",
+          "siEliges": "Sin comillas son variables: print escribe sus valores."
+        }
+      ],
+      "pistas": [
+        "Fíjate en qué print lleva comillas y cuál no.",
+        "Sin comillas se escribe el valor; con comillas, el texto tal cual. `True` y `None` se imprimen así, con mayúscula.",
+        "La primera línea de la salida es True None."
+      ],
+      "explicacion": "`True`, `False` y `None` son valores propios de Python y se imprimen con su mayúscula. Entre comillas, cualquier palabra es solo texto."
+    },
+    {
+      "id": "py-s01-d02-x2",
+      "semana": 1,
+      "concepto": "py-fstrings",
+      "tema": "rgpd",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa escriba cuántos días quedan. Una línea sobra.",
+      "lineas": [
+        "dias = 30",
+        "aviso = f\"Quedan {dias} días\"",
+        "print(aviso)"
+      ],
+      "sobran": [
+        "print(\"Quedan {dias} días\")"
+      ],
+      "salidaEsperada": [
+        "Quedan 30 días"
+      ],
+      "pistas": [
+        "El f-string usa una variable: tiene que existir antes.",
+        "Primero el dato, luego el mensaje que lo usa y al final el print.",
+        "Empieza por dias = 30. Sobra el print que no lleva f."
+      ],
+      "explicacion": "El f-string se rellena en el momento en que se ejecuta su línea, así que `dias` tiene que existir antes. La línea que sobra no lleva `f`: escribiría las llaves tal cual."
+    },
+    {
+      "id": "py-s01-d02-x3",
+      "semana": 1,
+      "concepto": "py-tipos",
+      "tema": "neutro",
+      "tipo": "hueco",
+      "enunciado": "Completa la línea para que el texto se convierta en un número y se le pueda sumar 1.",
+      "codigo": "numero = ___(\"30\")\nprint(numero + 1)",
+      "salidaEsperada": [
+        "31"
+      ],
+      "opciones": [
+        {
+          "texto": "int",
+          "correcta": true,
+          "siEliges": "Correcto: int(\"30\") convierte el texto en el número entero 30."
+        },
+        {
+          "texto": "str",
+          "siEliges": "str convierte en texto, y \"30\" ya lo es. Al sumarle 1, Python se para con un error."
+        },
+        {
+          "texto": "float",
+          "siEliges": "Casi: float lo convierte en un número con decimales, y saldría 31.0."
+        },
+        {
+          "texto": "len",
+          "siEliges": "len cuenta las letras del texto: daría 2, y saldría 3."
+        }
+      ],
+      "pistas": [
+        "«30» va entre comillas: es un texto.",
+        "`int(...)` convierte en número entero; `str(...)`, en texto.",
+        "Hace falta un número entero: tres letras, empieza por i."
+      ],
+      "explicacion": "Los datos que llegan de fuera (un formulario, un fichero) suelen llegar como texto. `int(...)` los convierte en números para poder hacer cuentas."
+    }
+  ]
+}

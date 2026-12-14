@@ -93,6 +93,27 @@ export function siguienteDia<T extends { id: string }>(p: Progreso, dias: T[]): 
   return dias.find((d) => !hechos.has(d.id))
 }
 
+// ---- Itinerarios: TypeScript y Python comparten racha y repasos; solo cambia qué día toca ----
+
+export type Itinerario = 'ts' | 'python'
+
+/** Los ids de Python (días, retos y conceptos) empiezan por «py-»; todos los demás son de TypeScript. */
+export const itinerarioDeId = (id: string): Itinerario => (id.startsWith('py-') ? 'python' : 'ts')
+
+/** Elegir itinerario a mano. Se guarda solo en el dispositivo (ver itinerario.ts), con su momento. */
+export interface Eleccion {
+  itinerario: Itinerario
+  momento: string // fecha y hora ISO
+}
+
+/** El itinerario en el que está: lo último que haya pasado, sea elegirlo a mano en este dispositivo o
+ * terminar un día de contenido en cualquiera (así el Mac sigue al iPhone). Sin nada de eso, TypeScript. */
+export function itinerarioActivo(p: Progreso, eleccion: Eleccion | null): Itinerario {
+  const ultima = p.sesiones.filter((s) => s.dia).sort((a, b) => a.momento.localeCompare(b.momento)).pop()
+  if (eleccion && (!ultima || eleccion.momento >= ultima.momento)) return eleccion.itinerario
+  return ultima?.dia ? itinerarioDeId(ultima.dia) : 'ts'
+}
+
 // ---- Repaso espaciado: lo que falla vuelve a los 1, 3 y 7 días ----
 
 const INTERVALOS = [1, 3, 7]

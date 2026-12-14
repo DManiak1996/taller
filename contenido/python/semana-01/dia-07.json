@@ -1,0 +1,302 @@
+{
+  "id": "py-s01-d07",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 7,
+  "titulo": "Funciones y un script que lee un JSON",
+  "objetivo": "Hoy aprendes a leer una función de Python y cierras la semana leyendo un script completo: recibe un JSON, lo convierte en diccionarios y listas, y saca un dato.",
+  "conceptos": [
+    "py-funciones",
+    "py-json"
+  ],
+  "leccion": [
+    {
+      "tipo": "pasoapaso",
+      "codigo": "def dias_a_horas(dias):\n    horas = dias * 24\n    return horas\n\nplazo = dias_a_horas(3)\nprint(plazo)",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "dias_a_horas": "función"
+          },
+          "salida": [],
+          "nota": "`def` crea una función: su nombre, los parámetros entre paréntesis, dos puntos y el cuerpo con sangría. De momento solo se **guarda** la receta: el cuerpo no se ejecuta."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "dias_a_horas": "función",
+            "dias": "3",
+            "horas": "72"
+          },
+          "salida": [],
+          "nota": "La línea 5 **llama** a la función con un 3. La ejecución salta aquí dentro, con `dias` = 3, y calcula 3 × 24."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "dias_a_horas": "función",
+            "dias": "3",
+            "horas": "72"
+          },
+          "salida": [],
+          "nota": "`return` devuelve el resultado al sitio desde el que se llamó."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "dias_a_horas": "función",
+            "plazo": "72"
+          },
+          "salida": [],
+          "nota": "El 72 vuelve a la línea 5 y se guarda en `plazo`. Las variables de dentro (`dias`, `horas`) ya no existen."
+        },
+        {
+          "linea": 6,
+          "variables": {
+            "dias_a_horas": "función",
+            "plazo": "72"
+          },
+          "salida": [
+            "72"
+          ],
+          "nota": "Se imprime el resultado."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "import json\n\ntexto = '{\"id\": 7, \"dias\": 30}'\ndatos = json.loads(texto)\nprint(datos[\"id\"])\nprint(datos[\"dias\"] + 1)",
+      "salida": [
+        "7",
+        "31"
+      ],
+      "nota": "Un JSON llega como **texto** (aquí, entre comillas simples para que quepan las dobles de dentro). `json.loads(...)` lo convierte en diccionarios y listas de Python: por eso el 30 ya es un número y se le puede sumar 1. `import json` trae esa herramienta; los `import` van siempre arriba del todo."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "import json\n\ndef horas_de(entrada, n):\n    datos = json.loads(entrada)\n    fila = datos[\"brechas\"][n]\n    return fila[\"horas\"]\n\ntexto = '{\"brechas\": [{\"horas\": 80}]}'\nprint(horas_de(texto, 0))",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {},
+          "salida": [],
+          "nota": "El `import`: este script va a usar la herramienta `json`."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "horas_de": "función"
+          },
+          "salida": [],
+          "nota": "Las líneas 3 a 6 definen una función: se guarda y no hace nada todavía."
+        },
+        {
+          "linea": 8,
+          "variables": {
+            "horas_de": "función",
+            "texto": "'{\"brechas\": [{\"horas\": 80}]}'"
+          },
+          "salida": [],
+          "nota": "La ejecución sigue aquí, al margen: el JSON que «llega», todavía como texto."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "horas_de": "función",
+            "texto": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "entrada": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "n": "0",
+            "datos": "{\"brechas\": [{\"horas\": 80}]}"
+          },
+          "salida": [],
+          "nota": "La línea 9 llama a la función. Dentro, `json.loads` convierte el texto en un diccionario con una lista."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "horas_de": "función",
+            "texto": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "entrada": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "n": "0",
+            "datos": "{\"brechas\": [{\"horas\": 80}]}",
+            "fila": "{\"horas\": 80}"
+          },
+          "salida": [],
+          "nota": "De fuera adentro: la clave `\"brechas\"` da la lista y `[n]`, con n = 0, su primera fila."
+        },
+        {
+          "linea": 6,
+          "variables": {
+            "horas_de": "función",
+            "texto": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "entrada": "'{\"brechas\": [{\"horas\": 80}]}'",
+            "n": "0",
+            "datos": "{\"brechas\": [{\"horas\": 80}]}",
+            "fila": "{\"horas\": 80}"
+          },
+          "salida": [],
+          "nota": "De esa fila se devuelve el valor de `\"horas\"`."
+        },
+        {
+          "linea": 9,
+          "variables": {
+            "horas_de": "función",
+            "texto": "'{\"brechas\": [{\"horas\": 80}]}'"
+          },
+          "salida": [
+            "80"
+          ],
+          "nota": "El 80 vuelve a la línea 9 y `print` lo escribe. Eso es todo el script: recibir un JSON, convertirlo y sacar un dato."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "def main():\n    print(\"Empieza el script\")\n\nif __name__ == \"__main__\":\n    main()",
+      "salida": [
+        "Empieza el script"
+      ],
+      "nota": "Verás este final en muchos scripts. Tradúcelo por «si este fichero se ejecuta directamente, llama a `main`». Es solo el botón de arranque."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Cómo leer un script de Python: 1) los `import` de arriba dicen qué herramientas usa; 2) cada `def` es una receta que no hace nada hasta que alguien la llama; 3) la ejecución empieza en la primera línea al margen que no sea un `import` ni un `def`. Con eso y lo de esta semana ya puedes seguir muchos scripts reales."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d07-r1",
+      "semana": 1,
+      "concepto": "py-funciones",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "def aviso(nombre, dias):\n    return f\"{nombre}: {dias}\"\n\nprint(aviso(\"Ana\", 30))\nprint(aviso(\"Luis\", 10))",
+      "opciones": [
+        {
+          "texto": "Ana: 30\nLuis: 10",
+          "correcta": true,
+          "siEliges": "Eso es: cada llamada rellena los parámetros con sus datos, en orden."
+        },
+        {
+          "texto": "nombre: dias\nnombre: dias",
+          "siEliges": "Es un f-string: las llaves se cambian por lo que vale cada parámetro en esa llamada."
+        },
+        {
+          "texto": "Ana: 30",
+          "siEliges": "Una función se puede llamar las veces que haga falta: aquí, dos."
+        },
+        {
+          "texto": "Luis: 10\nLuis: 10",
+          "siEliges": "Cada llamada es independiente: la segunda no pisa lo que devolvió la primera."
+        }
+      ],
+      "pistas": [
+        "Cuenta cuántas veces se llama a la función.",
+        "En cada llamada, los datos entran en los parámetros por orden: el primero es nombre y el segundo, dias.",
+        "La primera llamada devuelve «Ana: 30»."
+      ],
+      "explicacion": "Una receta, dos usos. Los parámetros son huecos que cada llamada rellena con sus propios datos."
+    },
+    {
+      "id": "py-s01-d07-r2",
+      "semana": 1,
+      "concepto": "py-json",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa la línea para convertir el JSON recibido en un diccionario.",
+      "codigo": "import json\ntexto = '{\"id\": 7, \"dias\": 30}'\ndatos = ___\nprint(datos[\"dias\"])",
+      "salidaEsperada": [
+        "30"
+      ],
+      "opciones": [
+        {
+          "texto": "json.loads(texto)",
+          "correcta": true,
+          "siEliges": "Correcto: json.loads convierte el texto en un diccionario."
+        },
+        {
+          "texto": "texto",
+          "siEliges": "Sin convertir, `datos` sigue siendo un texto, y a un texto no se le puede pedir una clave."
+        },
+        {
+          "texto": "loads(texto)",
+          "siEliges": "Falta decir de dónde sale: se importó `json`, así que es `json.loads`."
+        },
+        {
+          "texto": "json.texto",
+          "siEliges": "Eso buscaría algo llamado texto dentro de la herramienta json, y no existe."
+        }
+      ],
+      "pistas": [
+        "Entre comillas simples hay un texto, no un diccionario.",
+        "La herramienta `json` tiene una función que convierte un texto JSON en datos de Python.",
+        "json, un punto, loads y el texto entre paréntesis."
+      ],
+      "explicacion": "Mientras es texto, un JSON no se puede consultar. `json.loads` lo convierte, y a partir de ahí se lee con corchetes como cualquier diccionario."
+    },
+    {
+      "ref": "py-s01-rev-7"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d07-x1",
+      "semana": 1,
+      "concepto": "py-json",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "import json\nt = '{\"plazos\": [72, 30]}'\ndatos = json.loads(t)\nprint(datos[\"plazos\"][1])\nprint(len(datos[\"plazos\"]))",
+      "opciones": [
+        {
+          "texto": "30\n2",
+          "correcta": true,
+          "siEliges": "Eso es: la clave da la lista, la posición 1 es el segundo elemento y len cuenta dos."
+        },
+        {
+          "texto": "72\n2",
+          "siEliges": "La posición 1 es el **segundo** elemento: se empieza a contar en 0."
+        },
+        {
+          "texto": "[72, 30]\n2",
+          "siEliges": "Eso sería sin el `[1]`. Con él, de la lista se saca un solo elemento."
+        },
+        {
+          "texto": "30\n1",
+          "siEliges": "`len` cuenta los elementos de la lista `plazos`, y son dos."
+        }
+      ],
+      "pistas": [
+        "Después de json.loads, datos es un diccionario con una lista dentro.",
+        "De fuera adentro: primero la clave, luego la posición.",
+        "datos[\"plazos\"] es [72, 30]."
+      ],
+      "explicacion": "Leer un JSON es avanzar corchete a corchete: la clave `\"plazos\"` da una lista, y de la lista se saca una posición o se cuenta con `len`."
+    },
+    {
+      "id": "py-s01-d07-x2",
+      "semana": 1,
+      "concepto": "py-funciones",
+      "tema": "neutro",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa calcule el doble de 21 y lo escriba.",
+      "lineas": [
+        "def doble(n):",
+        "    return n * 2",
+        "resultado = doble(21)",
+        "print(resultado)"
+      ],
+      "salidaEsperada": [
+        "42"
+      ],
+      "pistas": [
+        "Una función tiene que existir antes de que alguien la llame.",
+        "Primero el def con su cuerpo, luego la llamada que guarda el resultado y al final el print.",
+        "Empieza por def doble(n): y, debajo, la línea con sangría."
+      ],
+      "explicacion": "Primero se define la receta y después se usa. El `return` con sangría es el cuerpo de la función; las dos últimas líneas, al margen, son el programa."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "py-s01-d03",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 3,
+  "titulo": "Listas: datos en fila",
+  "objetivo": "Hoy aprendes a leer una lista de Python: cómo se crea, cómo se saca un elemento por su posición y cómo se le añade otro.",
+  "conceptos": [
+    "py-listas"
+  ],
+  "leccion": [
+    {
+      "tipo": "texto",
+      "texto": "Una **lista** guarda varios datos en fila, entre corchetes y separados por comas. Es el array de TypeScript: las mismas ideas y los mismos corchetes, con algún nombre distinto."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "plazos = [72, 30, 10]\nprimero = plazos[0]\nultimo = plazos[-1]\nprint(primero, ultimo)\nprint(len(plazos))",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "plazos": "[72, 30, 10]"
+          },
+          "salida": [],
+          "nota": "Una lista con tres números."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "plazos": "[72, 30, 10]",
+            "primero": "72"
+          },
+          "salida": [],
+          "nota": "Las posiciones empiezan en 0: `plazos[0]` es el primero."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[72, 30, 10]",
+            "primero": "72",
+            "ultimo": "10"
+          },
+          "salida": [],
+          "nota": "Novedad de Python: una posición negativa cuenta desde el final. `plazos[-1]` es el último, sea cual sea el tamaño de la lista."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "plazos": "[72, 30, 10]",
+            "primero": "72",
+            "ultimo": "10"
+          },
+          "salida": [
+            "72 10"
+          ],
+          "nota": "El primero y el último."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "plazos": "[72, 30, 10]",
+            "primero": "72",
+            "ultimo": "10"
+          },
+          "salida": [
+            "72 10",
+            "3"
+          ],
+          "nota": "`len(...)` dice cuántos elementos hay. En TypeScript era `plazos.length`."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "derechos = [\"acceso\", \"olvido\"]\nderechos.append(\"oposición\")\nprint(derechos)\nprint(\"acceso\" in derechos)\nprint(\"rectificar\" in derechos)",
+      "salida": [
+        "['acceso', 'olvido', 'oposición']",
+        "True",
+        "False"
+      ],
+      "nota": "`append` añade al final (el `push` de TypeScript). `in` pregunta si un valor está en la lista y contesta `True` o `False`. Al imprimir una lista entera, Python enseña los textos con comillas simples: valen lo mismo que las dobles."
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "plazos = [72, 30, 10]\nplazos[1] = 60\nprint(plazos)\nprint(plazos[5])",
+      "salida": [
+        "[72, 60, 10]"
+      ],
+      "lanzaError": true,
+      "nota": "Con corchetes también se cambia un elemento. Y si pides una posición que no existe, Python se para con un **IndexError**: no devuelve un valor vacío, como hacía JavaScript."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Para leer una lista: los corchetes la crean, `lista[0]` saca el primero y `lista[-1]` el último, `len(lista)` cuenta, `append` añade e `in` busca."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d03-r1",
+      "semana": 1,
+      "concepto": "py-listas",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "fases = [\"detectar\", \"frenar\"]\nfases.append(\"notificar\")\nprint(len(fases))\nprint(fases[-1])",
+      "opciones": [
+        {
+          "texto": "3\nnotificar",
+          "correcta": true,
+          "siEliges": "Eso es: append añade al final, así que hay tres y la última es la nueva."
+        },
+        {
+          "texto": "2\nfrenar",
+          "siEliges": "Falta contar la línea 2: append añade «notificar» antes de los print."
+        },
+        {
+          "texto": "3\nfrenar",
+          "siEliges": "La posición -1 es la **última**, no la penúltima. Y la última es la que se acaba de añadir."
+        },
+        {
+          "texto": "3\ndetectar",
+          "siEliges": "Esa es la posición 0. La -1 cuenta desde el final."
+        }
+      ],
+      "pistas": [
+        "Cuenta los elementos después de la línea 2.",
+        "`append` añade al final; `len` cuenta; la posición -1 es la última.",
+        "Tras el append hay tres elementos y el último es «notificar»."
+      ],
+      "explicacion": "La lista crece con `append`. `len` la cuenta en ese momento y `[-1]` apunta siempre al último elemento."
+    },
+    {
+      "id": "py-s01-d03-r2",
+      "semana": 1,
+      "concepto": "py-listas",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa el print para que escriba el primer derecho de la lista.",
+      "codigo": "derechos = [\"acceso\", \"olvido\"]\nprint(___)",
+      "salidaEsperada": [
+        "acceso"
+      ],
+      "opciones": [
+        {
+          "texto": "derechos[0]",
+          "correcta": true,
+          "siEliges": "Correcto: corchetes y la posición 0, que es la primera."
+        },
+        {
+          "texto": "derechos[1]",
+          "siEliges": "La posición 1 es el **segundo** elemento: se empieza a contar en 0."
+        },
+        {
+          "texto": "derechos(0)",
+          "siEliges": "Los paréntesis son para llamar a funciones. Para sacar un elemento se usan corchetes."
+        },
+        {
+          "texto": "derechos.0",
+          "siEliges": "Con un punto no se saca un elemento: Python no entiende la línea. Van corchetes."
+        }
+      ],
+      "pistas": [
+        "Hace falta un elemento concreto de la lista.",
+        "Un elemento se saca con corchetes y su posición. La primera posición es la 0.",
+        "El nombre de la lista y, pegado, [0]."
+      ],
+      "explicacion": "Como en TypeScript: corchetes para sacar un elemento, y las posiciones empiezan en 0."
+    },
+    {
+      "ref": "py-s01-rev-3"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d03-x1",
+      "semana": 1,
+      "concepto": "py-listas",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "datos = [\"nombre\", \"email\"]\nprint(\"email\" in datos)\nprint(\"dni\" in datos)\nprint(datos[0])",
+      "opciones": [
+        {
+          "texto": "True\nFalse\nnombre",
+          "correcta": true,
+          "siEliges": "Eso es: in contesta True o False, y la posición 0 es la primera."
+        },
+        {
+          "texto": "email\ndni\nnombre",
+          "siEliges": "`in` no saca el elemento: pregunta si está, y contesta `True` o `False`."
+        },
+        {
+          "texto": "True\nFalse\nemail",
+          "siEliges": "La posición 0 es la primera: «nombre»."
+        },
+        {
+          "texto": "true\nfalse\nnombre",
+          "siEliges": "En Python, verdadero y falso se escriben con mayúscula: `True` y `False`."
+        }
+      ],
+      "pistas": [
+        "Las líneas 2 y 3 hacen una pregunta a la lista.",
+        "`valor in lista` contesta `True` si está y `False` si no.",
+        "«email» está; «dni», no. Y datos[0] es el primero."
+      ],
+      "explicacion": "`in` sirve para preguntar sin recorrer la lista a mano. Lo verás mucho dentro de un `if`."
+    },
+    {
+      "id": "py-s01-d03-x2",
+      "semana": 1,
+      "concepto": "py-listas",
+      "tema": "rgpd",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa escriba la segunda tarea. Una línea sobra.",
+      "lineas": [
+        "tareas = [\"informar\"]",
+        "tareas.append(\"registrar\")",
+        "print(tareas[1])"
+      ],
+      "sobran": [
+        "print(tareas[2])"
+      ],
+      "salidaEsperada": [
+        "registrar"
+      ],
+      "pistas": [
+        "La lista empieza con una sola tarea: la posición 1 todavía no existe.",
+        "Primero se crea la lista, después se añade y al final se imprime la posición 1.",
+        "Empieza por tareas = [\"informar\"]. La posición 2 no llega a existir: esa línea sobra."
+      ],
+      "explicacion": "Antes del `append` la lista solo tiene la posición 0. Pedir la 1 demasiado pronto, o la 2 en cualquier momento, para el programa con un IndexError."
+    }
+  ]
+}

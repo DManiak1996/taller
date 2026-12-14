@@ -1,9 +1,10 @@
 // Una sesión del reto diario: lección → 3 retos → repaso (si toca) → cierre.
 
-import { useMemo, useState } from 'react'
-import { dias, retos, type DiaListo, type Reto } from '../contenido/cargar'
+import { useEffect, useMemo, useState } from 'react'
+import { diasDe, retos, type DiaListo, type Lenguaje, type Reto } from '../contenido/cargar'
 import { tienda, useProgreso } from '../progreso/almacen'
-import { diasEntre, hoy, repasoDeHoy, repasos, type Progreso } from '../progreso/modelo'
+import { diasEntre, hoy, repasoDeHoy, repasos, siguienteDia, type Progreso } from '../progreso/modelo'
+import { precalentarPython } from '../sandbox/ejecutar'
 import { Cabecera } from '../ui/basicos'
 import { Cierre } from './Cierre'
 import { Leccion } from './Leccion'
@@ -57,6 +58,12 @@ export function Sesion({ dia, alSalir, alVerMapa, alParaNota }: { dia: DiaListo 
   const [n, setN] = useState(0)
   const paso = pasos[n]
   const avanzar = () => setN(n + 1)
+
+  // Si en esta sesión hay algo de Python, se va descargando y arrancando mientras lee la lección.
+  const conPython = pasos.some((p) => 'reto' in p && p.reto.lenguaje === 'python')
+  useEffect(() => {
+    if (conPython) precalentarPython()
+  }, [conPython])
   const conceptosDeHoy = useMemo(() => [...new Set([...(dia?.conceptos ?? []), ...pasos.flatMap((p) => ('reto' in p ? [p.reto.concepto] : []))])], [dia, pasos])
 
   const guardar = (reto: Reto, modo: 'reto' | 'repaso') => (r: { fallos: number; pistas: number; solucion: boolean }) => {
@@ -72,7 +79,7 @@ export function Sesion({ dia, alSalir, alVerMapa, alParaNota }: { dia: DiaListo 
   return (
     <div className="app">
       {cabecera}
-      {paso.tipo === 'leccion' && dia && <Leccion titulo={dia.titulo} pildora={dia.pildora} pantallas={dia.leccion} alTerminar={avanzar} />}
+      {paso.tipo === 'leccion' && dia && <Leccion titulo={dia.titulo} pildora={dia.pildora} pantallas={dia.leccion} lenguaje={dia.lenguaje} alTerminar={avanzar} />}
       {paso.tipo === 'reto' && (
         <RetoPantalla key={paso.reto.id} reto={paso.reto} kicker={`Reto ${paso.n} de ${dia?.retos.length ?? 3}`} alTerminar={guardar(paso.reto, 'reto')} />
       )}
@@ -82,7 +89,5 @@ export function Sesion({ dia, alSalir, alVerMapa, alParaNota }: { dia: DiaListo 
   )
 }
 
-export const diaDeHoy = (p: Progreso) => {
-  const hechos = new Set(p.sesiones.map((s) => s.dia))
-  return dias.find((d) => !hechos.has(d.id)) ?? null
-}
+/** El día que toca en un itinerario: el primero que no ha terminado. Cada itinerario lleva su propia cuenta. */
+export const diaDeHoy = (p: Progreso, lenguaje: Lenguaje) => siguienteDia(p, diasDe(lenguaje)) ?? null

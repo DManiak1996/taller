@@ -6,7 +6,8 @@ import { Mapa } from './pantallas/Mapa'
 import { Misiones } from './pantallas/Misiones'
 import { Sesion, diaDeHoy } from './pantallas/Sesion'
 import { tienda } from './progreso/almacen'
-import { hechoHoy, hoy, puedeSeguir } from './progreso/modelo'
+import { eleccion } from './progreso/itinerario'
+import { hechoHoy, hoy, itinerarioActivo, puedeSeguir } from './progreso/modelo'
 
 // El editor (CodeMirror) solo se descarga al entrar en la zona libre.
 const ZonaLibre = lazy(() => import('./pantallas/ZonaLibre').then((m) => ({ default: m.ZonaLibre })))
@@ -32,18 +33,21 @@ export default function App() {
       const p = tienda.obtener()
       const fecha = hoy()
       const conDia = !hechoHoy(p, fecha) || (seguir && puedeSeguir(p, fecha))
-      return <Sesion key={sesion} dia={conDia ? diaDeHoy(p) : null} alSalir={inicio} alVerMapa={() => setVista('mapa')} alParaNota={() => setVista('nota')} />
+      // El día sale del itinerario que tenga elegido al empezar (TypeScript o Python).
+      const dia = conDia ? diaDeHoy(p, itinerarioActivo(p, eleccion.obtener())) : null
+      return <Sesion key={sesion} dia={dia} alSalir={inicio} alVerMapa={() => setVista('mapa')} alParaNota={() => setVista('nota')} />
     }
     case 'mapa':
-      return <Mapa volver={inicio} dia={diaDeHoy(tienda.obtener())} />
+      return <Mapa volver={inicio} />
     case 'cuenta':
       return <Cuenta volver={inicio} />
     case 'misiones':
-      return <Misiones volver={inicio} semana={diaDeHoy(tienda.obtener())?.semana ?? Infinity} />
+      // Las misiones y el temario acompañan al itinerario de TypeScript, vaya por donde vaya el de Python.
+      return <Misiones volver={inicio} semana={diaDeHoy(tienda.obtener(), 'ts')?.semana ?? Infinity} />
     case 'biblioteca':
       return (
         <Suspense fallback={<p className="peq" style={{ padding: 20 }}>Abriendo el temario…</p>}>
-          <Biblioteca volver={inicio} semana={diaDeHoy(tienda.obtener())?.semana ?? Infinity} />
+          <Biblioteca volver={inicio} semana={diaDeHoy(tienda.obtener(), 'ts')?.semana ?? Infinity} />
         </Suspense>
       )
     case 'nota':
@@ -61,7 +65,6 @@ export default function App() {
     default:
       return (
         <Inicio
-          dia={diaDeHoy(tienda.obtener())}
           empezar={(siguienteDia = false) => {
             setSeguir(siguienteDia)
             setSesion(sesion + 1)
