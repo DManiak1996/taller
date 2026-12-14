@@ -1,0 +1,57 @@
+[
+  {
+    "id": "py-print",
+    "nombre": "Mostrar mensajes con print",
+    "semana": 1
+  },
+  {
+    "id": "py-variables",
+    "nombre": "Variables: un nombre y un valor",
+    "semana": 1
+  },
+  {
+    "id": "py-tipos",
+    "nombre": "Textos, números, True, False y None",
+    "semana": 1
+  },
+  {
+    "id": "py-fstrings",
+    "nombre": "Mensajes con variables: f-strings",
+    "semana": 1
+  },
+  {
+    "id": "py-listas",
+    "nombre": "Listas: datos en fila",
+    "semana": 1
+  },
+  {
+    "id": "py-diccionarios",
+    "nombre": "Diccionarios: datos con etiqueta",
+    "semana": 1
+  },
+  {
+    "id": "py-condiciones",
+    "nombre": "Decidir con if, elif y else",
+    "semana": 1
+  },
+  {
+    "id": "py-sangria",
+    "nombre": "La sangría marca los bloques",
+    "semana": 1
+  },
+  {
+    "id": "py-bucles",
+    "nombre": "Repetir con for",
+    "semana": 1
+  },
+  {
+    "id": "py-funciones",
+    "nombre": "Funciones: def y return",
+    "semana": 1
+  },
+  {
+    "id": "py-json",
+    "nombre": "Leer un JSON",
+    "semana": 1
+  }
+]

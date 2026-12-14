@@ -3,9 +3,17 @@
 // - con una política CSP que prohíbe cualquier conexión de red,
 // - y dentro, un Worker para que un bucle infinito no congele la pantalla.
 // Si el programa tarda más de `tiempoMax`, se quita el iframe y todo lo que corre dentro muere.
+//
+// El código de Python va por otro camino, con el mismo aislamiento: python/ejecutarPython.ts.
 
+import type { Lenguaje } from '../../contenido/formato'
 import { preparar, type Opciones } from './transformar'
 import type { Resultado } from './tipos'
+
+export interface OpcionesEjecutar extends Opciones {
+  tiempoMax?: number
+  lenguaje?: Lenguaje // sin él, TypeScript
+}
 
 const CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:"
 
@@ -36,7 +44,23 @@ function fallo(nombre: string, explicacion: string): Resultado {
   return { salida: [], pasos: [], pasosCortados: false, error: { nombre, mensaje: nombre, explicacion } }
 }
 
-export function ejecutar(codigo: string, opciones: Opciones & { tiempoMax?: number } = {}): Promise<Resultado> {
+// Python solo se descarga cuando hace falta: ni el intérprete ni este módulo van en el arranque de la app.
+const python = () => import('./python/ejecutarPython')
+
+/** Empieza a preparar Python en segundo plano, para que esté listo cuando llegue el primer reto. */
+export function precalentarPython() {
+  python()
+    .then((m) => m.precalentar())
+    .catch(() => undefined)
+}
+
+export function ejecutar(codigo: string, opciones: OpcionesEjecutar = {}): Promise<Resultado> {
+  if (opciones.lenguaje === 'python') {
+    return python().then(
+      (m) => m.ejecutarPython(codigo, opciones),
+      () => fallo('SinPython', 'No se ha podido descargar Python. Comprueba la conexión.'),
+    )
+  }
   const p = preparar(codigo, opciones)
   if (!p.ok) return Promise.resolve({ salida: [], pasos: [], pasosCortados: false, error: p.error })
 

@@ -1,15 +1,26 @@
-// El mapa: las 16 semanas como una línea vertical, con sus conceptos dentro.
+// El mapa: las semanas de un itinerario como una línea vertical, con sus conceptos dentro.
 // Cada concepto tiene tres niveles (Leer · Completar · Escribir). Dominado = llegó a Escribir
-// y aguantó el repaso de los 7 días.
+// y aguantó el repaso de los 7 días. En un itinerario que todavía no tiene retos de escribir
+// (Python, de momento) solo se enseñan los dos primeros.
 
-import { conceptos, type DiaListo } from '../contenido/cargar'
+import { useState } from 'react'
+import { conceptosDe, seEscribeEn } from '../contenido/cargar'
 import { useProgreso } from '../progreso/almacen'
+import { useItinerario } from '../progreso/itinerario'
 import { repasosSuperados } from '../progreso/modelo'
 import { Icono } from '../ui/basicos'
+import { SelectorItinerario } from '../ui/SelectorItinerario'
 import { niveles } from './niveles'
+import { diaDeHoy } from './Sesion'
 
-export function Mapa({ volver, dia }: { volver: () => void; dia: DiaListo | null }) {
+export function Mapa({ volver }: { volver: () => void }) {
   const p = useProgreso()
+  // Se abre por el itinerario en el que está; mirar el otro aquí no cambia el que tiene elegido.
+  const activo = useItinerario()
+  const [lenguaje, setLenguaje] = useState(activo)
+  const dia = diaDeHoy(p, lenguaje)
+  const conceptos = conceptosDe(lenguaje)
+  const conEscribir = seEscribeEn(lenguaje)
   const superados = repasosSuperados(p)
   const semanaActual = dia?.semana ?? Math.max(...p.intentos.map((i) => conceptos.find((c) => c.id === i.concepto)?.semana ?? 1), 1)
   const deHoy = new Set(dia ? [...dia.conceptos, ...dia.retos.map((r) => r.concepto)] : [])
@@ -25,8 +36,13 @@ export function Mapa({ volver, dia }: { volver: () => void; dia: DiaListo | null
       <main className="cuerpo">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <h1 className="h1">Tu mapa</h1>
-          <p className="peq">Cada concepto tiene tres niveles: leerlo, completarlo y escribirlo tú. Está dominado cuando lo escribes y aguanta el repaso de una semana.</p>
+          <p className="peq">
+            {conEscribir
+              ? 'Cada concepto tiene tres niveles: leerlo, completarlo y escribirlo tú. Está dominado cuando lo escribes y aguanta el repaso de una semana.'
+              : 'En este itinerario, de momento, cada concepto tiene dos niveles: leerlo y completarlo. Escribirlo tú llegará más adelante.'}
+          </p>
         </div>
+        <SelectorItinerario valor={lenguaje} alCambiar={setLenguaje} etiqueta="Itinerario del mapa" />
         <ol className="via">
           {semanas.map((s, k) => {
             const lista = conceptos.filter((c) => c.semana === s)
@@ -59,10 +75,10 @@ export function Mapa({ volver, dia }: { volver: () => void; dia: DiaListo | null
                               <Icono nombre="bien" tam={20} grosor={3} />
                             </span>
                           ) : (
-                            <span className="puntos" aria-label={`Leer ${n.leer ? 'sí' : 'no'}, completar ${n.completar ? 'sí' : 'no'}, escribir ${n.escribir ? 'sí' : 'no'}`}>
+                            <span className="puntos" aria-label={`Leer ${n.leer ? 'sí' : 'no'}, completar ${n.completar ? 'sí' : 'no'}${conEscribir ? `, escribir ${n.escribir ? 'sí' : 'no'}` : ''}`}>
                               <span className={`pto${n.leer ? ' si' : ''}`} />
                               <span className={`pto${n.completar ? ' si' : ''}`} />
-                              <span className={`pto${n.escribir ? ' si' : ''}`} />
+                              {conEscribir && <span className={`pto${n.escribir ? ' si' : ''}`} />}
                             </span>
                           )}
                         </div>

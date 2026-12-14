@@ -1,0 +1,233 @@
+{
+  "id": "py-s01-d01",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 1,
+  "titulo": "Leer un programa de Python",
+  "objetivo": "Hoy aprendes a leer un programa de Python: mostrar mensajes con print y guardar datos en variables, sin const, sin punto y coma y sin llaves.",
+  "conceptos": [
+    "py-print",
+    "py-variables"
+  ],
+  "leccion": [
+    {
+      "tipo": "texto",
+      "texto": "**Python** es otro idioma para darle órdenes al ordenador. Las ideas son las que ya conoces de TypeScript (órdenes de arriba abajo, variables, condiciones, bucles), pero se escriben con menos signos. Esta semana aprendes a **leerlo**."
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "print(\"Solicitud recibida\")\nprint(\"Plazo: un mes\")",
+      "salida": [
+        "Solicitud recibida",
+        "Plazo: un mes"
+      ],
+      "nota": "`print(...)` es la orden «escribe esto en pantalla»: el `console.log(...)` de Python. Fíjate en lo que **no** hay: ningún `;` al final. En Python, cada línea es una orden."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "responsable = \"Clínica Sol\"\nplazo = 72\nprint(responsable)\nplazo = plazo - 24\nprint(plazo)",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "responsable": "\"Clínica Sol\""
+          },
+          "salida": [],
+          "nota": "Se crea la variable `responsable`. No hay `const` ni `let`: basta el nombre, un `=` y el valor."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "responsable": "\"Clínica Sol\"",
+            "plazo": "72"
+          },
+          "salida": [],
+          "nota": "Otra variable, esta con un número. Los números van sin comillas."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "responsable": "\"Clínica Sol\"",
+            "plazo": "72"
+          },
+          "salida": [
+            "Clínica Sol"
+          ],
+          "nota": "`print` escribe lo que hay guardado en `responsable`, no la palabra «responsable»."
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "responsable": "\"Clínica Sol\"",
+            "plazo": "48"
+          },
+          "salida": [
+            "Clínica Sol"
+          ],
+          "nota": "Una variable se puede cambiar cuando haga falta: a la derecha se calcula 72 - 24 y el resultado, 48, se guarda encima del 72."
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "responsable": "\"Clínica Sol\"",
+            "plazo": "48"
+          },
+          "salida": [
+            "Clínica Sol",
+            "48"
+          ],
+          "nota": "Ahora `plazo` vale 48, y eso es lo que sale."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "# Horas para notificar\nplazo = 72\nprint(\"Plazo:\", plazo)  # 72",
+      "salida": [
+        "Plazo: 72"
+      ],
+      "nota": "Lo que va detrás de `#` es un **comentario**, en su propia línea o al final de otra: Python lo ignora, es una nota para quien lee (en TypeScript era `//`). Y `print` admite varios datos separados por comas: los escribe con un espacio en medio."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Resumen para leer Python: `print` en vez de `console.log`, las variables se crean sin `const` ni `let`, no hay `;` y los comentarios empiezan por `#`. Lo demás ya lo sabes: el programa se ejecuta **de arriba abajo**, una línea detrás de otra."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d01-r1",
+      "semana": 1,
+      "concepto": "py-variables",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "plazo = 30\nprint(\"Plazo:\", plazo)\nplazo = plazo + 60\nprint(\"Nuevo:\", plazo)",
+      "opciones": [
+        {
+          "texto": "Plazo: 30\nNuevo: 90",
+          "correcta": true,
+          "siEliges": "Eso es: el primer print sale antes del cambio, y después plazo pasa de 30 a 90."
+        },
+        {
+          "texto": "Plazo: 30\nNuevo: 60",
+          "siEliges": "El 60 no sustituye al 30: se **suma** a lo que ya había. 30 + 60 son 90."
+        },
+        {
+          "texto": "Plazo: 90\nNuevo: 90",
+          "siEliges": "El primer print se ejecuta antes de la línea 3, cuando plazo todavía vale 30."
+        },
+        {
+          "texto": "Plazo: plazo\nNuevo: plazo",
+          "siEliges": "Sin comillas, plazo es una variable: print escribe su valor, no su nombre."
+        }
+      ],
+      "pistas": [
+        "Sigue el valor de plazo línea a línea.",
+        "Python ejecuta de arriba abajo: cada print escribe lo que vale plazo en ese momento.",
+        "En la línea 3, plazo pasa a valer 30 + 60."
+      ],
+      "explicacion": "Una variable guarda en cada momento su último valor. Cada `print` enseña el que tiene cuando le toca ejecutarse."
+    },
+    {
+      "ref": "py-s01-rev-1"
+    },
+    {
+      "id": "py-s01-d01-r3",
+      "semana": 1,
+      "concepto": "py-variables",
+      "tema": "rgpd",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa escriba cuántas horas quedan para notificar la brecha. Una línea sobra.",
+      "lineas": [
+        "horas = 72",
+        "horas = horas - 24",
+        "print(\"Quedan\", horas)"
+      ],
+      "sobran": [
+        "print(\"Quedan horas\")"
+      ],
+      "salidaEsperada": [
+        "Quedan 48"
+      ],
+      "pistas": [
+        "Para usar una variable, antes hay que haberla creado.",
+        "Primero se crea horas, después se le resta y al final se imprime.",
+        "Empieza por horas = 72. Sobra la línea que lleva «Quedan horas» entero entre comillas."
+      ],
+      "explicacion": "El orden importa igual que en TypeScript: crear, cambiar, mostrar. La línea que sobra lleva `horas` dentro de las comillas, así que escribiría la palabra y no el número."
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d01-x1",
+      "semana": 1,
+      "concepto": "py-print",
+      "tema": "rgpd",
+      "tipo": "hueco",
+      "enunciado": "Completa el programa para que escriba el aviso guardado en la variable.",
+      "codigo": "aviso = \"Brecha detectada\"\n___",
+      "salidaEsperada": [
+        "Brecha detectada"
+      ],
+      "opciones": [
+        {
+          "texto": "print(aviso)",
+          "correcta": true,
+          "siEliges": "Correcto: print y, entre paréntesis, la variable sin comillas."
+        },
+        {
+          "texto": "print(\"aviso\")",
+          "siEliges": "Con comillas escribe la palabra «aviso», no lo que hay guardado en la variable."
+        },
+        {
+          "texto": "console.log(aviso)",
+          "siEliges": "Eso es TypeScript. Python no conoce `console`: se para con un error."
+        },
+        {
+          "texto": "print aviso",
+          "siEliges": "A print le faltan los paréntesis. Sin ellos, Python no entiende la línea."
+        }
+      ],
+      "pistas": [
+        "Mira cómo se llama la variable de la línea 1.",
+        "La orden para escribir en pantalla es `print(...)`, con paréntesis.",
+        "Dentro de los paréntesis va el nombre de la variable, sin comillas."
+      ],
+      "explicacion": "`print(aviso)` escribe el valor de la variable. Las comillas la convertirían en un texto cualquiera, y `console.log` es de otro idioma."
+    },
+    {
+      "id": "py-s01-d01-x2",
+      "semana": 1,
+      "concepto": "py-variables",
+      "tema": "neutro",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "a = 5\nb = a\na = 10\nprint(a, b)",
+      "opciones": [
+        {
+          "texto": "10 5",
+          "correcta": true,
+          "siEliges": "Eso es: b se quedó con el 5 que tenía a en la línea 2. Cambiar a después no lo toca."
+        },
+        {
+          "texto": "10 10",
+          "siEliges": "b no queda atada a a: en la línea 2 se copió el valor que había en ese momento, un 5."
+        },
+        {
+          "texto": "5 5",
+          "siEliges": "La línea 3 cambia a: cuando llega el print ya vale 10."
+        },
+        {
+          "texto": "a b",
+          "siEliges": "Sin comillas son variables: print escribe sus valores."
+        }
+      ],
+      "pistas": [
+        "Apunta cuánto vale cada variable después de cada línea.",
+        "`b = a` copia el valor que tiene a en ese momento. Después, cada una va por su lado.",
+        "Al llegar al print, a vale 10. ¿Y b?"
+      ],
+      "explicacion": "Con números y textos, `b = a` copia el valor: son dos cajas distintas. Cambiar una no cambia la otra."
+    }
+  ]
+}

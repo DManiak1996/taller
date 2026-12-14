@@ -39,7 +39,16 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['**/pyodide.asm-*.js'], // Python no se instala con la app: ver «python» más abajo
         runtimeCaching: [
+          {
+            // Python (Pyodide) pesa unos 6 MB: no se descarga al instalar la app, sino la primera vez que
+            // se abre un día de Python, y desde entonces funciona sin conexión. Los nombres llevan huella,
+            // así que una versión nueva de Pyodide nunca se confunde con la guardada.
+            urlPattern: /\/assets\/(pyodide\.asm|python_stdlib)-[^/]+\.(js|wasm|zip)$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'python', expiration: { maxEntries: 6 } },
+          },
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
             handler: 'StaleWhileRevalidate',

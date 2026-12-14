@@ -63,3 +63,56 @@ describe('dos días de contenido al día', () => {
     expect(racha(dos, f)).toBe(1)
   })
 })
+
+describe('itinerarios: TypeScript y Python', () => {
+  const s = (dia: string | null, momento: string) => ({ id: `${dia}-${momento}`, dia, fecha: momento.slice(0, 10), momento })
+
+  it('el itinerario de un id lo dice su prefijo', async () => {
+    const { itinerarioDeId } = await import('../src/progreso/modelo')
+    expect(itinerarioDeId('s03-d02')).toBe('ts')
+    expect(itinerarioDeId('py-s01-d01')).toBe('python')
+    expect(itinerarioDeId('py-listas')).toBe('python')
+    expect(itinerarioDeId('const')).toBe('ts')
+  })
+
+  it('sin haber elegido nada sigue en TypeScript, que es donde estaba', async () => {
+    const { itinerarioActivo } = await import('../src/progreso/modelo')
+    expect(itinerarioActivo({ sesiones: [], intentos: [] }, null)).toBe('ts')
+    expect(itinerarioActivo({ sesiones: [s('s02-d03', '2026-12-10T19:00:00.000Z')], intentos: [] }, null)).toBe('ts')
+  })
+
+  it('manda lo último: elegirlo a mano o terminar un día, lo que haya pasado después', async () => {
+    const { itinerarioActivo } = await import('../src/progreso/modelo')
+    const p: Progreso = { sesiones: [s('s02-d03', '2026-12-10T19:00:00.000Z')], intentos: [] }
+    // Elige Python a mano después de su último día de TypeScript
+    expect(itinerarioActivo(p, { itinerario: 'python', momento: '2026-12-11T08:00:00.000Z' })).toBe('python')
+    // Otro dispositivo, donde eligió TypeScript hace tiempo: al terminar un día de Python en el móvil, lo sigue
+    const conPython: Progreso = { sesiones: [...p.sesiones, s('py-s01-d01', '2026-12-11T19:00:00.000Z')], intentos: [] }
+    expect(itinerarioActivo(conPython, { itinerario: 'ts', momento: '2026-12-01T08:00:00.000Z' })).toBe('python')
+    expect(itinerarioActivo(conPython, null)).toBe('python')
+    // Y si después vuelve a elegir TypeScript, vuelve
+    expect(itinerarioActivo(conPython, { itinerario: 'ts', momento: '2026-12-12T08:00:00.000Z' })).toBe('ts')
+  })
+
+  it('una sesión de solo repaso no cambia de itinerario', async () => {
+    const { itinerarioActivo } = await import('../src/progreso/modelo')
+    const p: Progreso = { sesiones: [s('py-s01-d01', '2026-12-11T19:00:00.000Z'), s(null, '2026-12-12T19:00:00.000Z')], intentos: [] }
+    expect(itinerarioActivo(p, null)).toBe('python')
+  })
+
+  it('cada itinerario lleva su cuenta de días y no se pisan', async () => {
+    const { diasDe } = await import('../src/contenido/cargar')
+    const ts = diasDe('ts')
+    const python = diasDe('python')
+    expect(ts[0].id).toBe('s01-d01')
+    expect(python[0].id).toBe('py-s01-d01')
+    // Con días hechos de los dos, el siguiente de cada uno es el suyo
+    const p: Progreso = { sesiones: [s('s01-d01', '2026-12-10T19:00:00.000Z'), s('py-s01-d01', '2026-12-11T19:00:00.000Z')], intentos: [] }
+    expect(siguienteDia(p, ts)?.id).toBe('s01-d02')
+    expect(siguienteDia(p, python)?.id).toBe('py-s01-d02')
+    // El progreso de antes de que existiera Python sigue valiendo tal cual
+    const antiguo: Progreso = { sesiones: ts.slice(0, 10).map((d, i) => s(d.id, `2026-11-${String(i + 1).padStart(2, '0')}T19:00:00.000Z`)), intentos: [] }
+    expect(siguienteDia(antiguo, ts)?.id).toBe(ts[10].id)
+    expect(siguienteDia(antiguo, python)?.id).toBe('py-s01-d01')
+  })
+})

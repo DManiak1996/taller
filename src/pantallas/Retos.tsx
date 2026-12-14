@@ -2,7 +2,7 @@
 // «Comprobar», la hoja de feedback y «Ver la solución» tras tres fallos.
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Opcion, Reto } from '../contenido/cargar'
+import type { Lenguaje, Opcion, Reto } from '../contenido/cargar'
 import { ejecutar } from '../sandbox/ejecutar'
 import type { Resultado } from '../sandbox/tipos'
 import { Codigo, Consola, Diff, Icono, LineaSalida, Terminal, Texto, type MarcaLinea } from '../ui/basicos'
@@ -40,22 +40,29 @@ function barajar<T>(lista: T[], semilla: string): T[] {
   return r
 }
 
-function useEjecucion(codigo: string | null) {
+function useEjecucion(codigo: string | null, lenguaje?: Lenguaje) {
   const [r, setR] = useState<Resultado | null>(null)
   useEffect(() => {
     setR(null)
     if (codigo === null) return
     let vivo = true
-    ejecutar(codigo, { maxPasos: 0 }).then((x) => vivo && setR(x))
+    ejecutar(codigo, { maxPasos: 0, lenguaje }).then((x) => vivo && setR(x))
     return () => {
       vivo = false
     }
-  }, [codigo])
+  }, [codigo, lenguaje])
   return r
 }
 
-const ConsolaDe = ({ r, titulo }: { r: Resultado | null; titulo: string }) =>
-  r ? <Consola salida={r.salida} error={r.error?.explicacion} titulo={titulo} /> : null
+/** Lo que imprime un programa al ejecutarlo de verdad. El reto se corrige con el contenido, no con esto:
+ * si Python todavía se está preparando o no se ha podido cargar, se dice y el reto sigue igual. */
+function ConsolaDe({ r, titulo, lenguaje }: { r: Resultado | null; titulo: string; lenguaje?: Lenguaje }) {
+  if (!r) return lenguaje === 'python' ? <p className="peq" role="status">Preparando Python para ejecutarlo…</p> : null
+  if (r.error?.nombre === 'SinPython') {
+    return <p className="peq" role="status">Esta vez no se ha podido ejecutar: Python no ha llegado a cargarse (la primera vez necesita conexión). El reto se corrige igual.</p>
+  }
+  return <Consola salida={r.salida} error={r.error?.explicacion} titulo={titulo} />
+}
 
 interface MarcoProps {
   reto: Reto
@@ -116,7 +123,7 @@ function MarcoReto({ reto, kicker, chip, listo, comprobar, reiniciar, solucion, 
                 <Icono nombre="cerrar" tam={24} grosor={2.25} />
               </button>
             </div>
-            <Visualizador codigo={verPasoAPaso} alTerminar={() => setPasoAPaso(false)} textoFin="Volver al reto" />
+            <Visualizador codigo={verPasoAPaso} lenguaje={reto.lenguaje} alTerminar={() => setPasoAPaso(false)} textoFin="Volver al reto" />
           </div>
         </div>
       )}
@@ -352,7 +359,7 @@ function Hueco({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'huec
   const fichas = useMemo(() => barajar(reto.opciones, reto.id), [reto])
   const [elegida, setElegida] = useState<number | null>(null)
   const [probada, setProbada] = useState<string | null>(null)
-  const ejecucion = useEjecucion(probada)
+  const ejecucion = useEjecucion(probada, reto.lenguaje)
   const correcta = fichas.find((o) => o.correcta)!
   return (
     <MarcoReto
@@ -383,7 +390,7 @@ function Hueco({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'huec
               </div>
             )}
             {estado !== 'eligiendo' && <Consola salida={reto.salidaEsperada} titulo="Tiene que imprimir" />}
-            {estado !== 'eligiendo' && <ConsolaDe r={ejecucion} titulo="Con tu ficha imprime" />}
+            {estado !== 'eligiendo' && <ConsolaDe r={ejecucion} titulo="Con tu ficha imprime" lenguaje={reto.lenguaje} />}
           </>
         )
       }}
@@ -397,7 +404,7 @@ function Ordenar({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'or
   const [colocadas, setColocadas] = useState<{ i: number; texto: string }[]>([])
   const [probada, setProbada] = useState<string | null>(null)
   const [marcas, setMarcas] = useState<boolean[] | null>(null)
-  const ejecucion = useEjecucion(probada)
+  const ejecucion = useEjecucion(probada, reto.lenguaje)
   const sueltas = sueltasIniciales.filter((s) => !colocadas.some((c) => c.i === s.i))
   const esperadas = reto.lineas.length
   return (
@@ -469,7 +476,7 @@ function Ordenar({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'or
                 </div>
               </>
             )}
-            {estado === 'mal' && <ConsolaDe r={ejecucion} titulo="Tu orden imprime" />}
+            {estado === 'mal' && <ConsolaDe r={ejecucion} titulo="Tu orden imprime" lenguaje={reto.lenguaje} />}
           </>
         )
       }}
@@ -482,8 +489,8 @@ function Fallo({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'fall
   const [linea, setLinea] = useState<number | null>(null)
   const [lineaOk, setLineaOk] = useState(false) // ya acertó el paso 1
   const [porque, setPorque] = useState<number | null>(null)
-  const conFallo = useEjecucion(reto.codigo)
-  const arreglado = useEjecucion(reto.arreglo)
+  const conFallo = useEjecucion(reto.codigo, reto.lenguaje)
+  const arreglado = useEjecucion(reto.arreglo, reto.lenguaje)
   const correcto = porques.findIndex((o) => o.correcta)
 
   const diff = diferencias(reto.codigo.split('\n'), reto.arreglo.split('\n'))
@@ -528,8 +535,8 @@ function Fallo({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'fall
                     </div>
                   ))}
                 </div>
-                <ConsolaDe r={conFallo} titulo="Con el fallo" />
-                <ConsolaDe r={arreglado} titulo="Arreglado" />
+                <ConsolaDe r={conFallo} titulo="Con el fallo" lenguaje={reto.lenguaje} />
+                <ConsolaDe r={arreglado} titulo="Arreglado" lenguaje={reto.lenguaje} />
               </>
             )}
           </>
@@ -544,7 +551,7 @@ const inicial = (quien: string) => (/\bIA\b/.test(quien) ? 'IA' : quien.trim()[0
 function Razon({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'razon' }> }) {
   const [elegida, setElegida] = useState<string | null>(null)
   const [descartadas, setDescartadas] = useState<string[]>([])
-  const ejecucion = useEjecucion(reto.comprobar ? reto.codigo : null)
+  const ejecucion = useEjecucion(reto.comprobar ? reto.codigo : null, reto.lenguaje)
   const claves = [...reto.opiniones.map((o) => o.quien), 'ninguno']
   const nombre = (q: string) => (q === 'ninguno' ? 'Ninguna de las dos' : q)
   return (
@@ -614,7 +621,7 @@ function Razon({ reto, ...resto }: Comunes & { reto: Extract<Reto, { tipo: 'razo
                 )
               })}
             </div>
-            {resuelto && reto.comprobar && <ConsolaDe r={ejecucion} titulo="Lo comprobamos: al ejecutarlo imprime" />}
+            {resuelto && reto.comprobar && <ConsolaDe r={ejecucion} titulo="Lo comprobamos: al ejecutarlo imprime" lenguaje={reto.lenguaje} />}
           </>
         )
       }}

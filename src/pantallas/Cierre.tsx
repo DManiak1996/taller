@@ -1,4 +1,4 @@
-import { nombreConcepto, type DiaListo } from '../contenido/cargar'
+import { lenguajeDeConcepto, nombreConcepto, seEscribeEn, type DiaListo } from '../contenido/cargar'
 import { useProgreso } from '../progreso/almacen'
 import { hoy, racha, semanaActual, vacio } from '../progreso/modelo'
 import { Icono } from '../ui/basicos'
@@ -77,6 +77,7 @@ export function Cierre({ dia, conceptos, alSalir, alVerMapa, alParaNota }: { dia
           {conceptos.map((c) => {
             const ahora = niveles(p, c)
             const previo = niveles(antes, c)
+            const conEscribir = seEscribeEn(lenguajeDeConcepto(c)) // en Python todavía no hay retos de escribir
             const nivel = (clave: 'leer' | 'completar' | 'escribir', nombre: string) => (
               <div
                 className="tarjeta"
@@ -91,10 +92,10 @@ export function Cierre({ dia, conceptos, alSalir, alVerMapa, alParaNota }: { dia
                 <p className="txt" style={{ fontWeight: 800 }}>
                   {nombreConcepto(c)}
                 </p>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${conEscribir ? 3 : 2}, minmax(0, 1fr))`, gap: 8 }}>
                   {nivel('leer', 'Leer')}
                   {nivel('completar', 'Completar')}
-                  {nivel('escribir', 'Escribir')}
+                  {conEscribir && nivel('escribir', 'Escribir')}
                 </div>
               </div>
             )

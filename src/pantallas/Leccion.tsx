@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Pantalla } from '../contenido/cargar'
+import type { Lenguaje, Pantalla } from '../contenido/cargar'
 import { Codigo, Consola, Diff, Icono, Texto } from '../ui/basicos'
 import { Visualizador } from '../ui/Visualizador'
 
@@ -110,7 +110,7 @@ function Contenido({ p }: { p: Pantalla }) {
   }
 }
 
-export function Leccion({ titulo, pildora, pantallas, alTerminar }: { titulo: string; pildora?: boolean; pantallas: Pantalla[]; alTerminar: () => void }) {
+export function Leccion({ titulo, pildora, pantallas, lenguaje, alTerminar }: { titulo: string; pildora?: boolean; pantallas: Pantalla[]; lenguaje?: Lenguaje; alTerminar: () => void }) {
   const [n, setN] = useState(0)
   const p = pantallas[n]
   const ultima = n === pantallas.length - 1
@@ -124,7 +124,7 @@ export function Leccion({ titulo, pildora, pantallas, alTerminar }: { titulo: st
         </p>
         {n === 0 && p.tipo !== 'esquema' && <h1 className="h1">{titulo.replace(/^Píldora:\s*/, '')}</h1>}
         {p.tipo === 'pasoapaso' ? (
-          <Visualizador codigo={p.codigo} pasos={p.pasos} alTerminar={siguiente} textoFin={ultima ? 'Empezar los retos' : 'Entendido, sigo'} />
+          <Visualizador codigo={p.codigo} pasos={p.pasos} lenguaje={lenguaje} alTerminar={siguiente} textoFin={ultima ? 'Empezar los retos' : 'Entendido, sigo'} />
         ) : (
           <Contenido p={p} />
         )}

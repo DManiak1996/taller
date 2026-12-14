@@ -1,0 +1,242 @@
+[
+  {
+    "id": "py-s01-rev-1",
+    "tipo": "fallo",
+    "semana": 1,
+    "concepto": "py-print",
+    "tema": "rgpd",
+    "enunciado": "Le pediste a la IA: «Guarda el plazo de 72 horas y muéstralo en pantalla». Toca la línea que está mal.",
+    "codigo": "plazo = 72\nprint(\"plazo\")",
+    "lineasFallo": [
+      2
+    ],
+    "opciones": [
+      {
+        "texto": "Las comillas convierten `plazo` en un texto: escribe la palabra «plazo», no el 72 guardado.",
+        "correcta": true,
+        "siEliges": "Exacto. Funciona sin dar error, pero no hace lo que pediste: enseña el nombre, no el valor."
+      },
+      {
+        "texto": "Falta `let` o `const` delante de `plazo` en la línea 1.",
+        "siEliges": "En Python las variables se crean sin `let` ni `const`. La línea 1 está bien."
+      },
+      {
+        "texto": "A la línea 2 le falta el punto y coma del final.",
+        "siEliges": "En Python no hace falta `;`. Mira qué hay dentro de los paréntesis."
+      }
+    ],
+    "arreglo": "plazo = 72\nprint(plazo)",
+    "pistas": [
+      "Piensa qué escribiría la línea 2.",
+      "Lo que va entre comillas es texto y se copia tal cual.",
+      "¿`plazo` debería llevar comillas dentro del print?"
+    ],
+    "explicacion": "Imprime «plazo» en vez de 72. Con comillas es un texto; sin comillas, la variable. No da ningún error, y por eso es fácil que se te pase: **que funcione no significa que haga lo que pediste**."
+  },
+  {
+    "id": "py-s01-rev-2",
+    "tipo": "razon",
+    "semana": 1,
+    "concepto": "py-tipos",
+    "tema": "neutro",
+    "enunciado": "La IA y tu compañera Marta no se ponen de acuerdo sobre qué escribe este programa. ¿Quién tiene razón?",
+    "codigo": "total = \"3\" + \"4\"\nprint(total)",
+    "opiniones": [
+      {
+        "quien": "La IA",
+        "dice": "Escribe `7`.",
+        "porque": "`+` suma, y 3 más 4 son 7."
+      },
+      {
+        "quien": "Marta",
+        "dice": "Escribe `34`.",
+        "porque": "Los dos llevan comillas: son textos, y con textos `+` no suma, pega uno detrás de otro."
+      }
+    ],
+    "correcta": "Marta",
+    "siEliges": {
+      "La IA": "Fíjate en las comillas: `\"3\"` y `\"4\"` son textos. Con textos, `+` no hace cuentas.",
+      "Marta": "Bien visto. Entre textos, `+` pega: `\"3\"` y `\"4\"` dan `\"34\"`.",
+      "ninguno": "Una de las dos acierta. Mira si el 3 y el 4 llevan comillas."
+    },
+    "comprobar": true,
+    "pistas": [
+      "Mira cómo están escritos el 3 y el 4.",
+      "Entre comillas son textos. Con dos textos, `+` los une.",
+      "Un `\"3\"` y, pegado detrás, un `\"4\"`."
+    ],
+    "explicacion": "`+` hace dos cosas distintas según el tipo: suma números y pega textos. Para sumar de verdad habría que convertirlos antes: `int(\"3\") + int(\"4\")`."
+  },
+  {
+    "id": "py-s01-rev-3",
+    "tipo": "fallo",
+    "semana": 1,
+    "concepto": "py-listas",
+    "tema": "rgpd",
+    "enunciado": "Le pediste a la IA: «Muestra el último plazo de la lista». El programa se para con un error. Toca la línea que está mal.",
+    "codigo": "plazos = [72, 30, 10]\nultimo = plazos[3]\nprint(ultimo)",
+    "lineasFallo": [
+      2
+    ],
+    "opciones": [
+      {
+        "texto": "La lista tiene 3 elementos, en las posiciones 0, 1 y 2. La posición 3 no existe.",
+        "correcta": true,
+        "siEliges": "Exacto. La IA ha usado el número de elementos como si fuera la última posición."
+      },
+      {
+        "texto": "Para usar corchetes hay que poner antes `len(plazos)`.",
+        "siEliges": "`len` solo cuenta. Los corchetes funcionan sin él: el problema es el número que llevan dentro."
+      },
+      {
+        "texto": "`ultimo` no puede ser el nombre de una variable.",
+        "siEliges": "Es un nombre válido. Mira qué posición pide la línea 2."
+      }
+    ],
+    "arreglo": "plazos = [72, 30, 10]\nultimo = plazos[-1]\nprint(ultimo)",
+    "lanzaError": true,
+    "pistas": [
+      "Cuenta las posiciones de la lista, empezando por 0.",
+      "Con tres elementos, la última posición es la 2.",
+      "¿Existe `plazos[3]`?"
+    ],
+    "explicacion": "Se para con `IndexError: list index out of range`, que en castellano es «esa posición no existe». Las posiciones van de 0 a 2; para el último, lo más seguro es `plazos[-1]`, que vale tenga la lista los elementos que tenga."
+  },
+  {
+    "id": "py-s01-rev-4",
+    "tipo": "razon",
+    "semana": 1,
+    "concepto": "py-diccionarios",
+    "tema": "rgpd",
+    "enunciado": "La IA y tu compañera Marta no se ponen de acuerdo sobre qué pasa al ejecutar este programa. ¿Quién tiene razón?",
+    "codigo": "ficha = {\"nombre\": \"Ana\"}\nprint(ficha.get(\"dni\"))",
+    "opiniones": [
+      {
+        "quien": "La IA",
+        "dice": "Da un error.",
+        "porque": "La clave `\"dni\"` no existe en el diccionario."
+      },
+      {
+        "quien": "Marta",
+        "dice": "Escribe `None`.",
+        "porque": "`.get` no falla cuando falta la clave: devuelve el valor vacío."
+      }
+    ],
+    "correcta": "Marta",
+    "siEliges": {
+      "La IA": "Daría error con corchetes, `ficha[\"dni\"]`. Pero aquí se usa `.get`, que está pensado justo para cuando la clave puede faltar.",
+      "Marta": "Eso es. `.get` devuelve `None` si la clave no está, y el programa sigue.",
+      "ninguno": "Una de las dos acierta. Fíjate en que no se usan corchetes, sino `.get`."
+    },
+    "comprobar": true,
+    "pistas": [
+      "Mira cómo se pide la clave: no son corchetes.",
+      "Con corchetes, una clave que falta es un error. Con `.get`, no.",
+      "`.get` devuelve el valor vacío de Python."
+    ],
+    "explicacion": "Hay dos formas de leer una clave: `ficha[\"dni\"]`, que falla si no existe, y `ficha.get(\"dni\")`, que devuelve `None`. Cuando leas código, el `.get` te dice que quien lo escribió contaba con que el dato podía faltar."
+  },
+  {
+    "id": "py-s01-rev-5",
+    "tipo": "fallo",
+    "semana": 1,
+    "concepto": "py-sangria",
+    "tema": "rgpd",
+    "enunciado": "Le pediste a la IA: «Si la brecha supera las 72 horas, avisa. Al final, escribe siempre \"Revisado\"». Con 24 horas no escribe nada. Toca la línea que está mal.",
+    "codigo": "horas = 24\nif horas > 72:\n    print(\"Avisar a la AEPD\")\n    print(\"Revisado\")",
+    "lineasFallo": [
+      4
+    ],
+    "opciones": [
+      {
+        "texto": "La línea 4 tiene sangría: está dentro del `if` y solo se ejecuta cuando hay retraso.",
+        "correcta": true,
+        "siEliges": "Exacto. Cuatro espacios de más y «siempre» se convierte en «solo si se cumple»."
+      },
+      {
+        "texto": "Falta un `else:` antes de la línea 4.",
+        "siEliges": "Con `else` se escribiría solo cuando **no** hay retraso. Se pidió que salga siempre."
+      },
+      {
+        "texto": "A la línea 2 le sobran los dos puntos.",
+        "siEliges": "Los dos puntos son obligatorios al final del `if`. Mira la sangría de las líneas de debajo."
+      }
+    ],
+    "arreglo": "horas = 24\nif horas > 72:\n    print(\"Avisar a la AEPD\")\nprint(\"Revisado\")",
+    "pistas": [
+      "«Siempre» significa: se cumpla o no la condición.",
+      "Lo que tiene sangría debajo del `if` solo se ejecuta si la condición se cumple.",
+      "Compara la sangría de las líneas 3 y 4."
+    ],
+    "explicacion": "No da ningún error: simplemente, con 24 horas no escribe nada. En Python la sangría decide qué depende del `if`, así que al revisar código de una IA hay que mirar **dónde empieza** cada línea, no solo lo que dice."
+  },
+  {
+    "id": "py-s01-rev-6",
+    "tipo": "fallo",
+    "semana": 1,
+    "concepto": "py-bucles",
+    "tema": "rgpd",
+    "enunciado": "Le pediste a la IA: «Cuenta cuántas brechas superan las 72 horas y muestra el total una sola vez». Toca la línea que está mal.",
+    "codigo": "conteo = 0\nfor horas in [80, 24, 100]:\n    if horas > 72:\n        conteo = conteo + 1\n    print(conteo)",
+    "lineasFallo": [
+      5
+    ],
+    "opciones": [
+      {
+        "texto": "El `print` tiene sangría: está dentro del `for` y se ejecuta en cada vuelta.",
+        "correcta": true,
+        "siEliges": "Exacto. Cuenta bien, pero enseña el contador tres veces en lugar de una."
+      },
+      {
+        "texto": "El `print` debería ir dentro del `if`, con más sangría.",
+        "siEliges": "Así se escribiría cada vez que una brecha supera el plazo: dos veces. Se pidió una sola."
+      },
+      {
+        "texto": "`conteo` tendría que volver a 0 en cada vuelta.",
+        "siEliges": "Entonces nunca pasaría de 1. El contador está bien: mira dónde está el `print`."
+      }
+    ],
+    "arreglo": "conteo = 0\nfor horas in [80, 24, 100]:\n    if horas > 72:\n        conteo = conteo + 1\nprint(conteo)",
+    "pistas": [
+      "¿Cuántas veces se ejecuta la línea 5?",
+      "Todo lo que tiene sangría debajo del `for` se repite en cada vuelta.",
+      "Para que salga una sola vez, el `print` tiene que estar al margen."
+    ],
+    "explicacion": "Escribe 1, 1 y 2 en vez de un único 2. El cálculo es correcto; lo que falla es **dónde** está el `print`. Es un fallo muy típico: la IA deja dentro del bucle algo que iba después."
+  },
+  {
+    "id": "py-s01-rev-7",
+    "tipo": "fallo",
+    "semana": 1,
+    "concepto": "py-json",
+    "tema": "rgpd",
+    "enunciado": "Le pediste a la IA: «Del JSON recibido, muestra las horas de la primera brecha». El programa se para con un error. Toca la línea que está mal.",
+    "codigo": "import json\ntexto = '{\"brechas\": [{\"horas\": 80}]}'\ndatos = json.loads(texto)\nlista = datos[\"brechas\"]\nprint(lista[\"horas\"])",
+    "lineasFallo": [
+      5
+    ],
+    "opciones": [
+      {
+        "texto": "`lista` es eso, una lista: antes de pedir `\"horas\"` hay que elegir una posición, `lista[0]`.",
+        "correcta": true,
+        "siEliges": "Exacto. Los corchetes del JSON avisaban: después de `\"brechas\"` viene una lista."
+      },
+      {
+        "texto": "Hay que volver a usar `json.loads` sobre `lista`.",
+        "siEliges": "`json.loads` ya lo convirtió todo de una vez, también lo de dentro."
+      },
+      {
+        "texto": "La clave `horas` tendría que ir sin comillas.",
+        "siEliges": "Las claves van entre comillas. Sin ellas, Python buscaría una variable llamada horas."
+      }
+    ],
+    "arreglo": "import json\ntexto = '{\"brechas\": [{\"horas\": 80}]}'\ndatos = json.loads(texto)\nlista = datos[\"brechas\"]\nprint(lista[0][\"horas\"])",
+    "lanzaError": true,
+    "pistas": [
+      "Mira el JSON de la línea 2: ¿qué hay justo después de `\"brechas\":`?",
+      "Un corchete `[` en un JSON abre una lista, y de una lista se sale con un número de posición.",
+      "Entre `lista` y `[\"horas\"]` falta un paso."
+    ],
+    "explicacion": "Se para con `TypeError: list indices must be integers or slices, not str`: «a una lista se le pide una posición con un número, no con un texto». Para leer un JSON hay que seguir su forma: diccionario, lista, diccionario."
+  }
+]

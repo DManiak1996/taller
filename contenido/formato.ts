@@ -13,12 +13,25 @@
 //   Cada línea lógica conserva un único número y se toca como un único bloque aunque
 //   ocupe dos filas (clave en "fallo": lineasFallo cuenta líneas lógicas, no filas).
 
-export type ConceptoId = string; // p. ej. "orden-ejecucion", "const", "let"
+// ---------- Itinerarios ----------
+// El taller tiene dos itinerarios, cada uno con sus días, sus conceptos y su mapa:
+// - TypeScript: contenido/semana-NN/dia-NN.json (ids "s01-d01"), conceptos en contenido/conceptos.json
+//   y retos de revisión en contenido/revision/semana-NN.json.
+// - Python: lo mismo dentro de contenido/python/. Todos sus ids (días, retos y conceptos) empiezan
+//   por "py-": "py-s01-d01", "py-s01-d01-r1", "py-print". Así no chocan con los de TypeScript ni en
+//   el progreso guardado. Cada día lleva además "lenguaje": "python".
+// El código de un día de Python es Python de verdad: las pruebas lo ejecutan con el mismo intérprete
+// (Pyodide) que usa la web.
+
+export type Lenguaje = "ts" | "python";
+
+export type ConceptoId = string; // p. ej. "orden-ejecucion", "const", "let"; en Python, "py-print"
 
 export interface Dia {
   id: string;               // "s01-d01"
   semana: number;           // 1
   dia: number;              // 1..7
+  lenguaje?: Lenguaje;      // "python" en los días de contenido/python/; si falta, TypeScript
   titulo: string;           // corto, cabe en una línea del iPhone
   objetivo: string;         // "Hoy aprendes a ..." (una frase: lo que sabrá hacer después)
   conceptos: ConceptoId[];  // conceptos que avanza en el mapa
@@ -76,6 +89,10 @@ export interface Paso {
   salida: string[];                   // todo lo impreso hasta ahora
   nota: string;                       // qué ha pasado, en una frase
   error?: string;                     // si esta línea falla, el mensaje en lenguaje llano
+  // Solo en Python, donde el visualizador de la lección enseña estos pasos tal cual, sin ejecutar nada
+  // (así no hay que esperar a que Python se descargue). Las pruebas comprueban que coinciden con la traza real.
+  parte?: "condicion" | "vuelta" | "fin"; // la condición de un if o un while; en un for, «vuelta» al coger cada elemento y «fin» cuando no quedan
+  condicion?: { texto: string; cumple: boolean }; // con parte "condicion": "80 > 72" y si se cumple
 }
 
 // ---------- Retos ----------
@@ -84,6 +101,7 @@ export type Tema = "rgpd" | "neutro";
 
 interface RetoBase {
   id: string;               // "s01-d01-r1"
+  lenguaje?: Lenguaje;      // no se escribe en el JSON: lo pone la web al cargar (el del día o la carpeta del reto)
   semana: number;           // semana del mapa de conceptos que trabaja
   concepto: ConceptoId;     // para el repaso espaciado y el mapa
   tema: Tema;

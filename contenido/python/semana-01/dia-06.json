@@ -1,0 +1,400 @@
+{
+  "id": "py-s01-d06",
+  "lenguaje": "python",
+  "semana": 1,
+  "dia": 6,
+  "titulo": "Repetir: el bucle for",
+  "objetivo": "Hoy aprendes a leer un bucle for de Python: recorre una lista elemento a elemento y, con range, repite algo un número de veces.",
+  "conceptos": [
+    "py-bucles"
+  ],
+  "leccion": [
+    {
+      "tipo": "texto",
+      "texto": "El `for` de Python no lleva contador ni condición. Dice «**para cada** elemento **de** esta lista». Como en el `if`, los dos puntos y la sangría marcan qué se repite."
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "plazos = [24, 80]\nfor horas in plazos:\n    print(horas)\nprint(\"Fin\")",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "plazos": "[24, 80]"
+          },
+          "salida": [],
+          "nota": "Una lista con dos plazos."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "24"
+          },
+          "salida": [],
+          "nota": "Empieza el bucle: `horas` coge el primer elemento de la lista, el 24.",
+          "parte": "vuelta"
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "24"
+          },
+          "salida": [
+            "24"
+          ],
+          "nota": "El bloque con sangría se ejecuta con ese valor."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "80"
+          },
+          "salida": [
+            "24"
+          ],
+          "nota": "Vuelve arriba: `horas` coge el siguiente elemento, el 80.",
+          "parte": "vuelta"
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "80"
+          },
+          "salida": [
+            "24",
+            "80"
+          ],
+          "nota": "El mismo bloque, ahora con 80."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "80"
+          },
+          "salida": [
+            "24",
+            "80"
+          ],
+          "nota": "Vuelve arriba otra vez, pero ya no quedan elementos: el bucle termina.",
+          "parte": "fin"
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "plazos": "[24, 80]",
+            "horas": "80"
+          },
+          "salida": [
+            "24",
+            "80",
+            "Fin"
+          ],
+          "nota": "La primera línea sin sangría: se ejecuta una sola vez, al acabar."
+        }
+      ]
+    },
+    {
+      "tipo": "pasoapaso",
+      "codigo": "plazos = [24, 80, 100]\ntarde = 0\nfor horas in plazos:\n    if horas > 72:\n        tarde = tarde + 1\nprint(tarde)",
+      "pasos": [
+        {
+          "linea": 1,
+          "variables": {
+            "plazos": "[24, 80, 100]"
+          },
+          "salida": [],
+          "nota": "Tres plazos."
+        },
+        {
+          "linea": 2,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "0"
+          },
+          "salida": [],
+          "nota": "Un contador que empieza en 0. Es el patrón de siempre: preparar antes del bucle, actualizar dentro."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "0",
+            "horas": "24"
+          },
+          "salida": [],
+          "nota": "Primera vuelta: `horas` vale 24.",
+          "parte": "vuelta"
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "0",
+            "horas": "24"
+          },
+          "salida": [],
+          "nota": "Un `if` dentro del `for`: dos niveles de sangría. 24 no supera 72, así que no cuenta.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "24 > 72",
+            "cumple": false
+          }
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "0",
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "Segunda vuelta: `horas` vale 80.",
+          "parte": "vuelta"
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "0",
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "Esta sí supera las 72 horas.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "80 > 72",
+            "cumple": true
+          }
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "1",
+            "horas": "80"
+          },
+          "salida": [],
+          "nota": "El contador sube a 1."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "1",
+            "horas": "100"
+          },
+          "salida": [],
+          "nota": "Tercera vuelta: `horas` vale 100.",
+          "parte": "vuelta"
+        },
+        {
+          "linea": 4,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "1",
+            "horas": "100"
+          },
+          "salida": [],
+          "nota": "También supera las 72.",
+          "parte": "condicion",
+          "condicion": {
+            "texto": "100 > 72",
+            "cumple": true
+          }
+        },
+        {
+          "linea": 5,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "2",
+            "horas": "100"
+          },
+          "salida": [],
+          "nota": "El contador sube a 2."
+        },
+        {
+          "linea": 3,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "2",
+            "horas": "100"
+          },
+          "salida": [],
+          "nota": "No quedan elementos: fin del bucle.",
+          "parte": "fin"
+        },
+        {
+          "linea": 6,
+          "variables": {
+            "plazos": "[24, 80, 100]",
+            "tarde": "2",
+            "horas": "100"
+          },
+          "salida": [
+            "2"
+          ],
+          "nota": "Fuera del bucle se imprime el total, una sola vez."
+        }
+      ]
+    },
+    {
+      "tipo": "codigo",
+      "codigo": "for i in range(3):\n    print(i)\ncasos = [{\"id\": 1}, {\"id\": 2}]\nfor c in casos:\n    print(c[\"id\"])",
+      "salida": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "2"
+      ],
+      "nota": "`range(3)` da los números 0, 1 y 2: sirve para repetir algo tres veces. Y recorrer una lista de diccionarios es lo más habitual al leer un JSON: en cada vuelta, `c` es una fila."
+    },
+    {
+      "tipo": "texto",
+      "texto": "Para leer un `for`: mira la variable (qué vale en cada vuelta), mira la lista (de dónde salen los valores) y mira la sangría (qué se repite). Lo que vuelve al margen se ejecuta una sola vez, al acabar."
+    }
+  ],
+  "retos": [
+    {
+      "id": "py-s01-d06-r1",
+      "semana": 1,
+      "concepto": "py-bucles",
+      "tema": "rgpd",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "total = 0\nfor dias in [10, 20, 30]:\n    total = total + dias\nprint(total)",
+      "opciones": [
+        {
+          "texto": "60",
+          "correcta": true,
+          "siEliges": "Eso es: el bucle va sumando y el print, que está fuera, sale una sola vez con el total."
+        },
+        {
+          "texto": "10\n30\n60",
+          "siEliges": "Así saldría si el print tuviera sangría. Está al margen: fuera del bucle."
+        },
+        {
+          "texto": "30",
+          "siEliges": "total no se queda con el último: en cada vuelta se le **suma** el elemento que toca."
+        },
+        {
+          "texto": "0",
+          "siEliges": "El 0 es solo el punto de partida: dentro del bucle, total va creciendo."
+        }
+      ],
+      "pistas": [
+        "Mira qué líneas tienen sangría y cuáles no.",
+        "Lo de dentro del for se repite por cada elemento; lo que está al margen, una vez al acabar.",
+        "10 + 20 + 30, y un solo print."
+      ],
+      "explicacion": "El patrón «acumular»: una variable que empieza en 0, un bucle que le va sumando y, fuera del bucle, el resultado."
+    },
+    {
+      "id": "py-s01-d06-r2",
+      "semana": 1,
+      "concepto": "py-bucles",
+      "tema": "neutro",
+      "tipo": "hueco",
+      "enunciado": "Completa el for para que salude a cada persona de la lista.",
+      "codigo": "nombres = [\"Ana\", \"Luis\"]\nfor ___ in nombres:\n    print(\"Hola,\", n)",
+      "salidaEsperada": [
+        "Hola, Ana",
+        "Hola, Luis"
+      ],
+      "opciones": [
+        {
+          "texto": "n",
+          "correcta": true,
+          "siEliges": "Correcto: la variable del for es la que usa el bloque de dentro."
+        },
+        {
+          "texto": "nombre",
+          "siEliges": "Sería un buen nombre, pero el print usa `n`: tienen que llamarse igual."
+        },
+        {
+          "texto": "nombres",
+          "siEliges": "Esa es la lista entera. Aquí va la variable que recibe **un** elemento en cada vuelta."
+        },
+        {
+          "texto": "i",
+          "siEliges": "El print de dentro usa `n`, no `i`: Python no encontraría esa variable."
+        }
+      ],
+      "pistas": [
+        "Mira qué variable usa el print de dentro.",
+        "La variable que se nombra en el for es la que recibe cada elemento.",
+        "Tiene que llamarse igual que la del print."
+      ],
+      "explicacion": "El nombre que va entre `for` e `in` lo elige quien escribe el código. Lo importante es que dentro del bloque se use ese mismo nombre."
+    },
+    {
+      "ref": "py-s01-rev-6"
+    }
+  ],
+  "repaso": [
+    {
+      "id": "py-s01-d06-x1",
+      "semana": 1,
+      "concepto": "py-bucles",
+      "tema": "neutro",
+      "tipo": "predecir",
+      "enunciado": "¿Qué escribe este programa?",
+      "codigo": "for i in range(3):\n    print(\"Aviso\", i)",
+      "opciones": [
+        {
+          "texto": "Aviso 0\nAviso 1\nAviso 2",
+          "correcta": true,
+          "siEliges": "Eso es: range(3) da tres números, y empieza en 0."
+        },
+        {
+          "texto": "Aviso 1\nAviso 2\nAviso 3",
+          "siEliges": "`range(3)` empieza en 0, no en 1: da 0, 1 y 2."
+        },
+        {
+          "texto": "Aviso 0\nAviso 1\nAviso 2\nAviso 3",
+          "siEliges": "Son tres vueltas, no cuatro: el 3 no entra."
+        },
+        {
+          "texto": "Aviso 3",
+          "siEliges": "`range(3)` no es el número 3: es la serie 0, 1, 2, y el bucle da una vuelta por cada uno."
+        }
+      ],
+      "pistas": [
+        "¿Cuántas vueltas da el bucle?",
+        "`range(3)` da tres números, y se empieza a contar en 0.",
+        "La primera línea de la salida es Aviso 0."
+      ],
+      "explicacion": "`range(n)` da n números: desde 0 hasta n - 1. Es la forma de decir «repite esto n veces»."
+    },
+    {
+      "id": "py-s01-d06-x2",
+      "semana": 1,
+      "concepto": "py-bucles",
+      "tema": "rgpd",
+      "tipo": "ordenar",
+      "enunciado": "Ordena las líneas para que el programa escriba cada fase y, al final, «Hecho».",
+      "lineas": [
+        "fases = [\"detectar\", \"avisar\"]",
+        "for f in fases:",
+        "    print(f)",
+        "print(\"Hecho\")"
+      ],
+      "salidaEsperada": [
+        "detectar",
+        "avisar",
+        "Hecho"
+      ],
+      "pistas": [
+        "La línea con sangría va justo debajo de la que acaba en dos puntos.",
+        "Primero la lista, luego el for con su bloque y, ya sin sangría, lo que va al final.",
+        "Empieza por la lista. El print de «Hecho» no tiene sangría: va después del bucle."
+      ],
+      "explicacion": "El bloque del `for` es la línea con sangría. El `print(\"Hecho\")`, al margen, espera a que el bucle termine."
+    }
+  ]
+}
